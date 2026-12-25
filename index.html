@@ -1176,6 +1176,42 @@
         </div>
     </div>
 
+    <!-- MODAL 2: VIDEO PREVIEW MODAL -->
+    <div id="video-modal" class="hidden fixed inset-0 z-50 bg-ink/85 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-slatewire text-white max-w-2xl w-full rounded-2xl border-2 border-acid hard-shadow-acid p-6 sm:p-8 relative">
+            <button onclick="closeVideoModal()" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-acid text-ink flex items-center justify-center hover:bg-blaze hover:text-white transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <span class="px-3 py-1 rounded-full bg-blaze text-white font-mono text-xs font-bold uppercase">
+                B // VIDEO & MOTION PREVIEW
+            </span>
+            <h3 id="vid-title" class="font-display font-extrabold text-2xl uppercase mt-3">Video Title</h3>
+            <p id="vid-desc" class="text-sm text-neutral-300 mt-1"></p>
+
+            <div class="mt-5 rounded-xl overflow-hidden border border-white/20 aspect-video bg-black relative flex items-center justify-center">
+                <video id="vid-player" controls playsinline class="w-full h-full object-contain">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: STUDIO MEDIA GUIDE MODAL (?edit=true) -->
+    <div id="media-guide-modal" class="hidden fixed inset-0 z-50 bg-ink/80 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-paper text-ink max-w-xl w-full rounded-2xl studio-border hard-shadow p-6 sm:p-8 relative">
+            <button onclick="closeModal('media-guide-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-ink text-white flex items-center justify-center hover:bg-blaze transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <span class="px-3 py-1 rounded-full bg-acid text-ink font-mono text-xs font-bold uppercase studio-border">
+                STUDIO EDIT MODE
+            </span>
+            <h3 class="font-display font-extrabold text-2xl uppercase mt-3">Live Preview Image Customizer</h3>
+            <p class="text-sm text-neutral-700 mt-2 leading-relaxed">
+                Hover over any image frame on the page and click <strong>+ Replace Photo</strong> to test your local photos immediately. For permanent publishing on GitHub Pages, make sure all files are inside your <code>assets/</code> folder with matching filenames.
+            </p>
+        </div>
+    </div>
+
     <!-- Floating Toast Notification -->
     <div id="studio-toast" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 transition-all duration-300 bg-ink text-acid px-4 py-3 rounded-xl studio-border hard-shadow-sm font-grotesk font-bold text-xs uppercase flex items-center gap-2">
         <i data-lucide="check-circle-2" class="w-4 h-4"></i>
