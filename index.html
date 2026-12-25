@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FAQIH AL MUBAROK — Business Mindset. Creative Instinct.</title>
-    <meta name="description" content="Creative portfolio and digital playground of Faqih Al Mubarok — Business Administration student at Diponegoro University exploring digital marketing, video editing, graphic design, photography, and strategy.">
+    <title>Faqih Al Mubarok* — Business Strategy. Creative Instinct.</title>
+    <meta name="description" content="Interactive portfolio of Faqih Al Mubarok — Business Administration student at Diponegoro University combining business strategy, marketing, leadership, and creative execution.">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Expressive Editorial & Studio Fonts: Bricolage Grotesque (Display), Space Grotesk (Sub-headers), Plus Jakarta Sans (Clean Body) -->
+    <!-- Fonts: Plus Jakarta Sans (Clean Modern Sans) + Playfair Display Italic (Editorial Serif Accent) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -22,18 +22,16 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        display: ['"Bricolage Grotesque"', 'sans-serif'],
-                        grotesk: ['"Space Grotesk"', 'sans-serif'],
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
                     },
                     colors: {
-                        ink: '#0C0C0E',
-                        paper: '#F4F2EC',
-                        electric: '#1D4ED8',
-                        cobalt: '#2563EB',
-                        blaze: '#FF5500',
-                        acid: '#CCFF00',
-                        slatewire: '#1E1E24',
+                        obsidian: '#111111',
+                        charcoal: '#171717',
+                        cream: '#F5F3EE',
+                        plum: '#8B1E5B',
+                        tangerine: '#F37021',
+                        sand: '#D4B895',
                     }
                 }
             }
@@ -42,1415 +40,1325 @@
 
     <style>
         :root {
-            --ink: #0C0C0E;
-            --paper: #F4F2EC;
-            --electric: #1D4ED8;
-            --blaze: #FF5500;
-            --acid: #CCFF00;
+            --obsidian: #111111;
+            --cream: #F5F3EE;
+            --plum: #8B1E5B;
+            --tangerine: #F37021;
         }
 
         body {
-            background-color: var(--paper);
-            color: var(--ink);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--obsidian);
+            color: var(--cream);
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Neo-Editorial Brutalist Borders & Shadows */
-        .studio-border {
-            border: 2px solid var(--ink);
-        }
-        .studio-border-b {
-            border-bottom: 2px solid var(--ink);
-        }
-        .studio-border-t {
-            border-top: 2px solid var(--ink);
-        }
-        .hard-shadow {
-            box-shadow: 6px 6px 0px var(--ink);
-        }
-        .hard-shadow-sm {
-            box-shadow: 4px 4px 0px var(--ink);
-        }
-        .hard-shadow-acid {
-            box-shadow: 6px 6px 0px var(--acid);
-        }
-        .hard-shadow-orange {
-            box-shadow: 6px 6px 0px var(--blaze);
+        /* =====================================================================
+           INTERACTIVE SPLIT-SCREEN HERO SLIDER (LEFT: STRATEGY / RIGHT: CREATIVE)
+        ====================================================================== */
+        #hero-split-stage {
+            position: relative;
+            user-select: none;
+            touch-action: pan-y;
         }
 
-        /* Marquee Infinite Ticker */
-        @keyframes marquee {
+        /* Layer 1 (Base): Dark Creative Side */
+        .hero-layer-creative {
+            background-color: var(--obsidian);
+            color: var(--cream);
+        }
+
+        /* Layer 2 (Overlay Clipped by Slider): Light Strategy Side */
+        .hero-layer-strategy {
+            position: absolute;
+            inset: 0;
+            background-color: var(--cream);
+            color: var(--obsidian);
+            clip-path: inset(0 50% 0 0);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* Hanging Lanyard ID Card in Center */
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(-1.2deg); }
+            50% { transform: rotate(1.2deg); }
+        }
+        .lanyard-swing {
+            transform-origin: top center;
+            animation: gentleSway 5s ease-in-out infinite;
+        }
+
+        /* Draggable Divider Line & Handle */
+        #split-divider-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background-color: var(--tangerine);
+            z-index: 30;
+            cursor: ew-resize;
+        }
+        #split-divider-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 42px;
+            height: 42px;
+            border-radius: 9999px;
+            background-color: var(--tangerine);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(243, 112, 33, 0.45);
+            cursor: ew-resize;
+            transition: transform 0.15s ease;
+        }
+        #split-divider-handle:hover,
+        #split-divider-handle:active {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* =====================================================================
+           INFINITE MARQUEE TICKER
+        ====================================================================== */
+        @keyframes marqueeLoop {
             0% { transform: translateX(0%); }
             100% { transform: translateX(-50%); }
         }
-        .animate-marquee {
+        .animate-marquee-track {
             display: flex;
             width: max-content;
-            animation: marquee 24s linear infinite;
+            animation: marqueeLoop 26s linear infinite;
         }
-        .animate-marquee:hover {
+        .animate-marquee-track:hover {
             animation-play-state: paused;
         }
 
-        /* Subtle Grain Overlay for Editorial Print Texture */
-        .grain-overlay {
-            background-image: radial-gradient(rgba(12, 12, 14, 0.08) 1px, transparent 0);
-            background-size: 20px 20px;
+        /* =====================================================================
+           3D FLIP-CARD FOR FEATURED WORK (HOVER = BRIEF / CLICK = DETAIL)
+        ====================================================================== */
+        .flip-card {
+            perspective: 1200px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner,
+        .flip-card.is-flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background-color: var(--tangerine);
+            color: var(--obsidian);
         }
 
-        /* Custom Cursor Follower (Desktop Only) */
-        @media (pointer: fine) {
-            #cursor-pill {
-                pointer-events: none;
-                position: fixed;
-                top: 0;
-                left: 0;
-                z-index: 9999;
-                transform: translate(-50%, -50%);
-                transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
-            }
-        }
+        /* Hide scrollbars on horizontal featured work row while keeping smooth drag/scroll */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Reveal on Scroll */
-        .reveal-up {
-            opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal-up.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Editable Slot Hover Overlay (Only active when body has .studio-edit-mode) */
-        body.studio-edit-mode .editable-slot:hover .slot-edit-badge {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        body:not(.studio-edit-mode) .slot-edit-badge,
+        /* Editable Mode Controls (Visible only with ?edit=true) */
         body:not(.studio-edit-mode) .studio-editor-only {
             display: none !important;
         }
+
+        /* =====================================================================
+           MULTI-PAGE VIEW SWITCHER TRANSITIONS & INTERACTIONS
+        ====================================================================== */
+        .page-view {
+            display: none;
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .page-view.is-active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Nav Active Indicator */
+        .nav-link-item {
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .nav-link-item::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 2px;
+            background-color: var(--tangerine);
+            transition: width 0.25s ease;
+        }
+        .nav-link-item.active-nav {
+            color: #FFFFFF;
+        }
+        .nav-link-item.active-nav::after,
+        .nav-link-item:hover::after {
+            width: 100%;
+        }
+
+        /* Tool Tile Hover Elevation */
+        .tool-tile {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .tool-tile:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+            border-color: var(--plum);
+        }
     </style>
 </head>
-<body class="selection:bg-acid selection:text-ink">
+<body class="selection:bg-tangerine selection:text-white">
 
-    <!-- Desktop Custom Interactive Cursor Pill -->
-    <div id="cursor-pill" class="hidden lg:flex items-center justify-center px-3 py-1 rounded-full bg-acid text-ink font-grotesk font-bold text-[11px] uppercase tracking-wider studio-border opacity-0">
-        VIEW
-    </div>
+    <!-- =====================================================================
+         TOP MINIMALIST NAVIGATION BAR (MULTI-VIEW SWITCHER)
+    ====================================================================== -->
+    <header class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+            <button onclick="switchPageView('home')" class="font-bold text-sm sm:text-base tracking-tight text-cream hover:text-tangerine transition-colors cursor-pointer">
+                Faqih Al Mubarok<span class="text-tangerine">*</span>
+            </button>
 
-    <!-- TOP EDITORIAL HEADER -->
-    <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-md studio-border-b">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <!-- Studio Monogram -->
-            <a href="#top" class="flex items-center gap-3 group">
-                <div class="w-9 h-9 bg-ink text-acid font-display font-extrabold text-base flex items-center justify-center rounded-lg group-hover:bg-blaze group-hover:text-white transition-colors">
-                    FM.
-                </div>
-                <div class="leading-none">
-                    <span class="font-grotesk font-bold text-sm tracking-tight block uppercase">Faqih Al Mubarok</span>
-                    <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-600">Semarang // IDN</span>
-                </div>
-            </a>
-
-            <!-- Desktop Navigation -->
-            <nav class="hidden lg:flex items-center gap-7 font-grotesk text-xs font-bold uppercase tracking-wider">
-                <a href="#about" class="hover:text-blaze transition-colors">01. Story</a>
-                <a href="#works" class="hover:text-electric transition-colors">02. Creative Works</a>
-                <a href="#journey" class="hover:text-blaze transition-colors">03. Journey</a>
-                <a href="#toolkit" class="hover:text-electric transition-colors">04. Toolkit</a>
-                <a href="#business" class="hover:text-blaze transition-colors">05. Business Side</a>
-                <a href="#vision" class="hover:text-electric transition-colors">06. Vision</a>
+            <nav class="hidden md:flex items-center gap-8 text-xs sm:text-sm font-medium text-neutral-400">
+                <button onclick="switchPageView('home')" data-nav="home" class="nav-link-item active-nav hover:text-white transition-colors cursor-pointer">home</button>
+                <button onclick="switchPageView('about')" data-nav="about" class="nav-link-item hover:text-white transition-colors cursor-pointer">about</button>
+                <button onclick="switchPageView('experience')" data-nav="experience" class="nav-link-item hover:text-white transition-colors cursor-pointer">experience</button>
+                <button onclick="switchPageView('projects')" data-nav="projects" class="nav-link-item hover:text-white transition-colors cursor-pointer">projects</button>
+                <button onclick="switchPageView('contact')" data-nav="contact" class="nav-link-item hover:text-white transition-colors cursor-pointer">contact</button>
             </nav>
 
-            <!-- Studio Asset Manager Button + Contact -->
-            <div class="flex items-center gap-2.5">
-                <button onclick="openMediaGuideModal()" class="studio-editor-only inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-acid text-ink font-grotesk font-bold text-xs uppercase tracking-wider studio-border hover:bg-blaze hover:text-white transition-colors" title="Upload or link your own photos/videos directly">
-                    <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
-                    <span class="hidden sm:inline">Edit Media Slots</span>
+            <div class="flex items-center gap-3">
+                <button onclick="openEditGuideModal()" class="studio-editor-only px-3 py-1.5 rounded-md bg-tangerine text-white text-xs font-bold">
+                    Edit Media (?edit=true)
                 </button>
-                <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-ink text-paper font-grotesk font-bold text-xs uppercase tracking-wider hover:bg-electric transition-colors">
-                    <span>Let's Talk</span>
-                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </a>
-                <button id="mobile-toggle" aria-label="Open Navigation" class="lg:hidden p-2 rounded-lg studio-border bg-white">
+                <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2 text-cream hover:text-tangerine">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-nav" class="hidden lg:hidden bg-paper studio-border-b px-4 py-5 space-y-2 font-grotesk font-bold text-sm uppercase">
-            <a href="#about" class="block py-2 px-3 rounded-lg hover:bg-acid">01. Beyond The Resume</a>
-            <a href="#works" class="block py-2 px-3 rounded-lg hover:bg-acid">02. Creative Works Galery</a>
-            <a href="#journey" class="block py-2 px-3 rounded-lg hover:bg-acid">03. Selected Experience</a>
-            <a href="#toolkit" class="block py-2 px-3 rounded-lg hover:bg-acid">04. Creative Tools & Skills</a>
-            <a href="#business" class="block py-2 px-3 rounded-lg hover:bg-acid">05. Beyond Creativity (Business)</a>
-            <a href="#vision" class="block py-2 px-3 rounded-lg hover:bg-acid">06. Always In Progress</a>
-            <a href="#contact" class="block py-2.5 px-3 mt-2 rounded-lg bg-ink text-acid text-center">Let's Create Something</a>
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidian border-b border-white/10 px-6 py-4 space-y-3 text-sm font-medium">
+            <button onclick="switchPageView('home')" class="block w-full text-left text-neutral-300 hover:text-tangerine">home</button>
+            <button onclick="switchPageView('about')" class="block w-full text-left text-neutral-300 hover:text-tangerine">about</button>
+            <button onclick="switchPageView('experience')" class="block w-full text-left text-neutral-300 hover:text-tangerine">experience</button>
+            <button onclick="switchPageView('projects')" class="block w-full text-left text-neutral-300 hover:text-tangerine">projects</button>
+            <button onclick="switchPageView('contact')" class="block w-full text-left text-neutral-300 hover:text-tangerine">contact</button>
         </div>
     </header>
 
-    <main id="top">
-        <!-- =====================================================================
-             SECTION 1: EXPERIMENTAL EDITORIAL HERO
-        ====================================================================== -->
-        <section class="relative pt-8 pb-16 sm:pt-14 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-            <!-- Top Metadata Strip -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 studio-border-b font-mono text-xs uppercase tracking-wider">
-                <div class="flex items-center gap-2">
-                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-blaze animate-pulse"></span>
-                    <span class="font-bold">ISSUE 01 // DIGITAL PLAYGROUND</span>
-                </div>
-                <div class="flex items-center gap-2 bg-ink text-paper px-3 py-1 rounded-full">
-                    <span class="text-acid">ROLE:</span>
-                    <span id="dynamic-role" class="font-grotesk font-bold tracking-wide min-w-[165px] text-center">CREATIVE THINKER</span>
-                </div>
-                <div class="hidden md:block text-neutral-600">
-                    UNDIP BUSINESS ADMIN '27 — SEMARANG, ID
-                </div>
-            </div>
-
-            <!-- Asymmetric Hero Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+    <!-- =====================================================================
+         VIEW 1: HOME (OVERVIEW SLIDE)
+    ====================================================================== -->
+    <div id="view-home" class="page-view is-active">
+        <!-- INTERACTIVE SPLIT-SCREEN HERO STAGE -->
+        <section class="relative border-b border-white/10">
+            <div id="hero-split-stage" class="relative w-full min-h-[540px] sm:min-h-[640px] lg:min-h-[700px] overflow-hidden">
                 
-                <!-- Left 7 Cols: Oversized Kinetic Typography & Intro -->
-                <div class="lg:col-span-7 space-y-7">
-                    <div class="inline-block px-3.5 py-1.5 rounded-full bg-electric text-white font-grotesk font-bold text-xs uppercase tracking-widest studio-border hard-shadow-sm">
-                        Business-Minded • Creatively Driven • Always Exploring
+                <!-- BASE LAYER (RIGHT SIDE): DARK CREATIVE DESIGN -->
+                <div class="hero-layer-creative w-full h-full min-h-[540px] sm:min-h-[640px] lg:min-h-[700px] flex flex-col justify-between p-6 sm:p-10 lg:px-14 lg:py-10">
+                    <div class="flex items-center justify-between text-[11px] sm:text-xs font-medium text-neutral-400">
+                        <span>Faqih Al Mubarok</span>
+                        <span>Graphic design • Social media • Campaigns • Video</span>
                     </div>
 
-                    <h1 class="font-display font-extrabold text-5xl sm:text-7xl xl:text-[5.2rem] leading-[0.94] tracking-tight uppercase text-ink">
-                        HI, I'M FAQIH.<br>
-                        <span class="text-electric">BUSINESS</span> MINDSET.<br>
-                        <span class="inline-block bg-acid px-3 py-1 studio-border -rotate-1 mt-1">CREATIVE</span> INSTINCT.
-                    </h1>
-
-                    <p class="font-sans text-base sm:text-lg text-neutral-800 leading-relaxed max-w-2xl pt-2">
-                        I explore the intersection of business, creativity, and digital communication. From developing ideas and managing projects to creating visual content, I enjoy turning concepts into meaningful experiences.
-                    </p>
-
-                    <!-- Action Buttons & Quick Tags -->
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="#works" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-blaze text-white font-grotesk font-bold text-sm uppercase tracking-wider studio-border hard-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all">
-                            <span>Explore Creative Works</span>
-                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
-                        </a>
-                        <a href="#about" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-ink font-grotesk font-bold text-sm uppercase tracking-wider studio-border hover:bg-acid transition-colors">
-                            <span>Read My Story</span>
-                        </a>
-                    </div>
-
-                    <!-- Selected Work Preview Strip (Mini Editorial Index) -->
-                    <div class="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <a href="#works" onclick="filterWorks('social')" class="p-3 rounded-xl bg-white studio-border hover:bg-acid transition-colors group">
-                            <span class="font-mono text-[10px] text-neutral-500 block">01 // FEED</span>
-                            <span class="font-grotesk font-bold text-xs uppercase group-hover:underline">Social & Digital</span>
-                        </a>
-                        <a href="#works" onclick="filterWorks('video')" class="p-3 rounded-xl bg-white studio-border hover:bg-blaze hover:text-white transition-colors group">
-                            <span class="font-mono text-[10px] opacity-70 block">02 // MOTION</span>
-                            <span class="font-grotesk font-bold text-xs uppercase group-hover:underline">Video & Reels</span>
-                        </a>
-                        <a href="#works" onclick="filterWorks('design')" class="p-3 rounded-xl bg-white studio-border hover:bg-electric hover:text-white transition-colors group">
-                            <span class="font-mono text-[10px] opacity-70 block">03 // PRINT & UI</span>
-                            <span class="font-grotesk font-bold text-xs uppercase group-hover:underline">Graphic Design</span>
-                        </a>
-                        <a href="#works" onclick="filterWorks('photo')" class="p-3 rounded-xl bg-white studio-border hover:bg-ink hover:text-acid transition-colors group">
-                            <span class="font-mono text-[10px] opacity-70 block">04 // LENS</span>
-                            <span class="font-grotesk font-bold text-xs uppercase group-hover:underline">Photography</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Right 5 Cols: Layered Editorial Portrait Frame (EDITABLE IMAGE SLOT #hero-portrait) -->
-                <div class="lg:col-span-5 relative">
-                    <!-- Decorative Offset Acid Card -->
-                    <div class="relative bg-ink rounded-2xl p-3 studio-border hard-shadow-orange">
-                        <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-paper editable-slot group">
-                            <!--
-                                ===================================================================
-                                EDITABLE HERO PORTRAIT SLOT (ID: slot-hero-portrait)
-                                File: assets/Faqih Potrait.jpeg
-                                ===================================================================
-                            -->
-                            <img id="slot-hero-portrait"
-                                 src="assets/Faqih Potrait.jpeg"
-                                 onerror="this.src='https://placehold.co/800x1000/18181B/CCFF00?text=assets%2FFaqih+Potrait.jpeg'"
-                                 alt="Faqih Al Mubarok — Creative Portrait"
-                                 class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
-
-                            <!-- Interactive Quick-Upload Overlay Badge -->
-                            <button onclick="triggerDirectUpload('slot-hero-portrait', 'Hero Portrait')"
-                                    class="slot-edit-badge opacity-90 sm:opacity-0 translate-y-1 transition-all duration-200 absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-acid text-ink font-grotesk font-bold text-[11px] uppercase tracking-wider studio-border flex items-center gap-1.5 shadow-md">
-                                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-                                <span>Replace Photo</span>
-                            </button>
-
-                            <!-- Bottom Editorial Caption Bar -->
-                            <div class="absolute bottom-3 left-3 right-3 bg-paper/95 backdrop-blur-xs p-3 rounded-xl studio-border flex items-center justify-between">
-                                <div>
-                                    <p class="font-grotesk font-bold text-xs uppercase text-ink">Faqih Al Mubarok</p>
-                                    <p class="font-mono text-[11px] text-neutral-600">Strategy × Visual Storytelling</p>
-                                </div>
-                                <span class="px-2.5 py-1 rounded-md bg-blaze text-white font-mono text-[10px] font-bold">
-                                    EST. 2025
-                                </span>
-                            </div>
+                    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 items-center my-auto py-8">
+                        <div class="hidden lg:block lg:col-span-7"></div>
+                        <div class="lg:col-span-5 text-right lg:text-left pl-4 sm:pl-12 lg:pl-10">
+                            <h1 class="font-serif italic font-semibold text-5xl sm:text-7xl xl:text-[5.5rem] leading-[0.95] text-tangerine tracking-tight">
+                                Creative<br>Design.
+                            </h1>
+                            <p class="mt-4 text-xs sm:text-sm text-neutral-400 max-w-xs ml-auto lg:ml-0">
+                                Visual storytelling, video editing, brand campaigns & digital media execution.
+                            </p>
                         </div>
                     </div>
 
-                    <!-- Floating Sticker Badge -->
-                    <div class="hidden sm:flex absolute -bottom-5 -left-6 w-24 h-24 rounded-full bg-acid studio-border hard-shadow-sm items-center justify-center text-center p-2 -rotate-12">
-                        <span class="font-display font-extrabold text-[11px] leading-tight uppercase text-ink">
-                            OPEN FOR CREATIVE COLLABS
-                        </span>
+                    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 pt-4">
+                        <div class="lg:col-span-5 space-y-2 text-xs">
+                            <div class="flex justify-between border-b border-white/15 pb-1.5">
+                                <span class="text-neutral-500">Studying</span>
+                                <span class="font-semibold text-neutral-200">Business Administration, UNDIP</span>
+                            </div>
+                            <div class="flex justify-between border-b border-white/15 pb-1.5">
+                                <span class="text-neutral-500">Leadership</span>
+                                <span class="font-semibold text-neutral-200">Vice Head of Creative Economy, BEM FISIP</span>
+                            </div>
+                            <div class="flex justify-between border-b border-white/15 pb-1.5">
+                                <span class="text-neutral-500">Focus</span>
+                                <span class="font-semibold text-neutral-200">Digital Marketing, Video Editing, Graphic Design</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
+                <!-- CLIPPED OVERLAY LAYER (LEFT SIDE): LIGHT BUSINESS STRATEGY -->
+                <div id="hero-strategy-clip" class="hero-layer-strategy flex flex-col justify-between p-6 sm:p-10 lg:px-14 lg:py-10">
+                    <div class="flex items-center justify-between text-[11px] sm:text-xs font-medium text-neutral-500">
+                        <span>Faqih Al Mubarok</span>
+                        <span>Business Strategy • Partnerships • Creative Economy</span>
+                    </div>
+
+                    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 items-center my-auto py-8">
+                        <div class="lg:col-span-6 pr-4 sm:pr-12">
+                            <h2 class="font-sans font-extrabold text-5xl sm:text-7xl xl:text-[5.2rem] leading-[0.95] text-plum tracking-tight">
+                                Business<br>Strategy.
+                            </h2>
+                            <p class="mt-4 text-xs sm:text-sm text-neutral-600 max-w-xs">
+                                Strategic planning, stakeholder partnerships, market growth & organizational execution.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 pt-4">
+                        <div class="lg:col-span-5 space-y-2 text-xs">
+                            <div class="flex justify-between border-b border-black/15 pb-1.5">
+                                <span class="text-neutral-500">Studying</span>
+                                <span class="font-semibold text-obsidian">Business Administration, UNDIP</span>
+                            </div>
+                            <div class="flex justify-between border-b border-black/15 pb-1.5">
+                                <span class="text-neutral-500">Leadership</span>
+                                <span class="font-semibold text-obsidian">Vice Head of Creative Economy, BEM FISIP</span>
+                            </div>
+                            <div class="flex justify-between border-b border-black/15 pb-1.5">
+                                <span class="text-neutral-500">Focus</span>
+                                <span class="font-semibold text-obsidian">Digital Marketing, Video Editing, Graphic Design</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CENTER HANGING LANYARD ID CARD -->
+                <div class="pointer-events-none absolute inset-x-0 top-0 flex justify-center z-20">
+                    <div class="lanyard-swing flex flex-col items-center">
+                        <div class="w-6 sm:w-7 h-28 sm:h-36 bg-gradient-to-b from-[#D95B14] to-tangerine shadow-md"></div>
+                        <div class="w-9 h-3.5 rounded-sm bg-neutral-400 border border-neutral-600 -mt-0.5 shadow-xs"></div>
+                        <div class="pointer-events-auto relative w-44 sm:w-52 md:w-56 bg-[#242424] p-2.5 rounded-2xl shadow-[0_24px_48px_rgba(0,0,0,0.65)] border border-white/15 -mt-1">
+                            <div class="w-10 h-1.5 rounded-full bg-obsidian mx-auto mb-2"></div>
+                            <div class="aspect-[4/4.6] w-full rounded-xl overflow-hidden bg-white relative">
+                                <img id="slot-hero-portrait"
+                                     src="assets/Faqih Potrait.jpeg"
+                                     onerror="this.src='https://placehold.co/600x700/F5F3EE/111111?text=Faqih+Al+Mubarok'"
+                                     alt="Faqih Al Mubarok ID Card Portrait"
+                                     class="w-full h-full object-cover object-top">
+                                <button onclick="triggerSlotUpload('slot-hero-portrait')"
+                                        class="studio-editor-only absolute bottom-2 right-2 px-2 py-1 rounded bg-tangerine text-white text-[10px] font-bold shadow">
+                                    Replace
+                                </button>
+                            </div>
+                            <div class="mt-2 px-1 flex items-center justify-between text-[10px] text-neutral-300 font-medium">
+                                <span>FAQIH AL MUBAROK</span>
+                                <span class="text-tangerine font-bold">UNDIP '27</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DRAGGABLE VERTICAL SPLIT DIVIDER -->
+                <div id="split-divider-line" style="left: 50%;">
+                    <div id="split-divider-handle" title="Drag left or right">
+                        <i data-lucide="move-horizontal" class="w-5 h-5"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HERO BOTTOM ACTION BAR -->
+            <div class="bg-obsidian py-8 px-6 sm:px-10 lg:px-14">
+                <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <p class="text-sm sm:text-base text-neutral-300 max-w-xl leading-relaxed">
+                        An Undergraduate Business Administration student at Diponegoro University combining business strategy, leadership, marketing communication, and creative execution to turn concepts into meaningful experiences.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                        <div class="flex items-center gap-3">
+                            <button onclick="switchPageView('projects')" class="px-5 py-3 rounded-md bg-tangerine text-obsidian font-bold text-xs sm:text-sm hover:bg-white transition-colors cursor-pointer">
+                                Explore My Work
+                            </button>
+                            <button onclick="switchPageView('contact')" class="px-5 py-3 rounded-md border border-white/25 text-cream font-semibold text-xs sm:text-sm hover:border-tangerine hover:text-tangerine transition-colors cursor-pointer">
+                                Contact Me
+                            </button>
+                        </div>
+
+                        <div class="flex flex-col gap-1.5 min-w-[210px]">
+                            <input id="hero-range-control" type="range" min="5" max="95" value="50"
+                                   aria-label="Slide between Business Strategy and Creative Design"
+                                   class="w-full accent-[#F37021] cursor-pointer h-1.5 bg-neutral-700 rounded-lg">
+                            <span class="text-[10px] text-neutral-400 text-center">
+                                Move the divider: strategy side to creative side
+                            </span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- KINETIC MARQUEE DIVIDER -->
-        <div class="bg-ink text-acid py-3.5 studio-border-t studio-border-b overflow-hidden select-none">
-            <div class="animate-marquee font-display font-extrabold text-lg sm:text-2xl uppercase tracking-wider flex items-center gap-8">
-                <span>DIGITAL MARKETING</span>
-                <span class="text-blaze">✦</span>
-                <span>VIDEO EDITING & REELS</span>
-                <span class="text-electric">✦</span>
-                <span>GRAPHIC DESIGN</span>
-                <span class="text-acid">✦</span>
-                <span>VISUAL STORYTELLING</span>
-                <span class="text-blaze">✦</span>
-                <span>BRAND COMMUNICATION</span>
-                <span class="text-electric">✦</span>
-                <span>BUSINESS DEVELOPMENT</span>
-                <span class="text-acid">✦</span>
-                <span>PHOTOGRAPHY</span>
-                <span class="text-blaze">✦</span>
-                <!-- Duplicate for seamless loop -->
-                <span>DIGITAL MARKETING</span>
-                <span class="text-blaze">✦</span>
-                <span>VIDEO EDITING & REELS</span>
-                <span class="text-electric">✦</span>
-                <span>GRAPHIC DESIGN</span>
-                <span class="text-acid">✦</span>
-                <span>VISUAL STORYTELLING</span>
-                <span class="text-blaze">✦</span>
-                <span>BRAND COMMUNICATION</span>
-                <span class="text-electric">✦</span>
-                <span>BUSINESS DEVELOPMENT</span>
-                <span class="text-acid">✦</span>
-                <span>PHOTOGRAPHY</span>
-                <span class="text-blaze">✦</span>
+        <!-- CONTINUOUS MARQUEE STRIP -->
+        <div class="bg-obsidian py-6 border-b border-white/10 overflow-hidden select-none">
+            <div class="animate-marquee-track flex items-center gap-12 font-bold text-2xl sm:text-4xl text-cream tracking-tight">
+                <span>Digital Marketing</span><span class="text-tangerine">•</span>
+                <span>Creative Economy</span><span class="text-plum">•</span>
+                <span>Video Editing & Reels</span><span class="text-tangerine">•</span>
+                <span>Graphic Design</span><span class="text-plum">•</span>
+                <span>Public Relations</span><span class="text-tangerine">•</span>
+                <span>Business Development</span><span class="text-plum">•</span>
+                <span>Digital Marketing</span><span class="text-tangerine">•</span>
+                <span>Creative Economy</span><span class="text-plum">•</span>
+                <span>Video Editing & Reels</span><span class="text-tangerine">•</span>
+                <span>Graphic Design</span><span class="text-plum">•</span>
+                <span>Public Relations</span><span class="text-tangerine">•</span>
+                <span>Business Development</span><span class="text-plum">•</span>
             </div>
         </div>
 
-        <!-- =====================================================================
-             SECTION 2: ABOUT — BEYOND THE RESUME (EDITORIAL MAGAZINE SPREAD)
-        ====================================================================== -->
-        <section id="about" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Left 5 Cols: Collage Composition (2 Editable Photo Slots) -->
-                <div class="lg:col-span-5 relative reveal-up">
-                    <div class="grid grid-cols-12 gap-4 items-end">
-                        <!-- Main Candid Photo Slot -->
-                        <div class="col-span-8 rounded-2xl overflow-hidden studio-border hard-shadow bg-neutral-200 aspect-[3/4] relative editable-slot group">
-                            <img id="slot-about-main"
-                                 src="assets/Creative Process.jpeg"
-                                 onerror="this.src='https://placehold.co/600x800/2563EB/FFFFFF?text=assets%2FCreative+Process.jpeg'"
-                                 alt="Faqih Al Mubarok — Creative Process"
-                                 class="w-full h-full object-cover object-top">
-                            <button onclick="triggerDirectUpload('slot-about-main', 'About Main Photo')"
-                                    class="slot-edit-badge opacity-90 sm:opacity-0 transition-all absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md bg-acid text-ink font-grotesk font-bold text-[10px] uppercase studio-border">
-                                + Photo
-                            </button>
-                        </div>
-
-                        <!-- Secondary Overlapping Detail Photo Slot -->
-                        <div class="col-span-4 space-y-4">
-                            <div class="p-3 rounded-xl bg-acid studio-border text-center">
-                                <p class="font-display font-extrabold text-2xl text-ink">2027</p>
-                                <p class="font-mono text-[10px] uppercase font-bold text-ink">Exp. Grad</p>
-                            </div>
-                            <div class="rounded-2xl overflow-hidden studio-border hard-shadow-sm bg-neutral-900 aspect-square relative editable-slot group">
-                                <img id="slot-about-secondary"
-                                     src="assets/PHOTO 2 About.jpeg"
-                                     onerror="this.src='https://placehold.co/400x400/FF5500/FFFFFF?text=assets%2FPHOTO+2+About.jpeg'"
-                                     alt="Behind the scenes creative work"
-                                     class="w-full h-full object-cover">
-                                <button onclick="triggerDirectUpload('slot-about-secondary', 'About Secondary Photo')"
-                                        class="slot-edit-badge opacity-90 sm:opacity-0 transition-all absolute top-2 right-2 px-2 py-0.5 rounded bg-acid text-ink font-grotesk font-bold text-[9px] uppercase studio-border">
-                                    + Edit
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right 7 Cols: Expressive Editorial Story -->
-                <div class="lg:col-span-7 space-y-6 reveal-up">
-                    <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-electric">
-                        <span>01 // BEYOND THE RESUME</span>
-                    </div>
-
-                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl leading-[1.05] uppercase text-ink">
-                        Structured business thinking meets <span class="text-blaze underline decoration-4 underline-offset-4">creative experimentation.</span>
+        <!-- EXPERIENCE, IN NUMBERS* (WITH ANIMATED COUNTERS) -->
+        <section class="bg-cream text-obsidian py-20 sm:py-28 px-6 sm:px-10 lg:px-14">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-14">
+                    <h2 class="font-bold text-3xl sm:text-5xl tracking-tight text-obsidian">
+                        experience, in numbers<span class="text-plum">*</span>
                     </h2>
+                    <p class="text-xs text-neutral-500 mt-2">
+                        Four roles. Figures come from verified organizational records at BEM FISIP UNDIP.
+                    </p>
+                </div>
 
-                    <!-- Highlighted Personal Philosophy Pull-Quote -->
-                    <blockquote class="p-6 sm:p-7 rounded-2xl bg-ink text-paper studio-border hard-shadow-acid">
-                        <p class="font-grotesk font-bold text-xl sm:text-2xl leading-snug text-acid">
-                            “Good ideas deserve thoughtful execution, and meaningful work begins with curiosity.”
-                        </p>
-                        <footer class="mt-3 font-mono text-xs uppercase tracking-wider text-neutral-400">
-                            — Personal Creative Philosophy
-                        </footer>
-                    </blockquote>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 text-sm sm:text-base text-neutral-800 leading-relaxed">
-                        <p>
-                            I am a <strong class="font-semibold text-ink">Business Administration student at Diponegoro University</strong> (graduating December 2027). My academic path built my foundation in business, marketing, management, and strategic thinking.
-                        </p>
-                        <p>
-                            Outside the classroom, I channel curiosity into visual content, video editing, event promotion, and digital media—most notably through <strong class="font-semibold text-ink">BEM FISIP UNDIP since 2025</strong> across marketing communication, PR, project leadership, and creative economy initiatives.
-                        </p>
+                <div class="divide-y divide-black/15 border-t border-b border-black/15">
+                    <div class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-3 text-xs font-medium text-neutral-500">Feb 2026 – Present</div>
+                        <div class="md:col-span-6 space-y-1">
+                            <h3 class="font-bold text-xl sm:text-2xl text-obsidian">Vice Head of Creative Economy Division</h3>
+                            <p class="text-xs font-semibold text-neutral-500">BEM FISIP UNDIP</p>
+                            <p class="text-xs sm:text-sm text-neutral-700 pt-1">Supervised 10 strategic programs, supported 52 student business owners, 6 external partnerships, and Best Creative Economy Division UNDIP 2026.</p>
+                        </div>
+                        <div class="md:col-span-3 md:text-right">
+                            <div class="font-extrabold text-4xl sm:text-5xl text-plum tracking-tight">
+                                IDR <span class="metric-counter" data-target="68">68</span>M
+                            </div>
+                            <p class="text-[11px] text-neutral-500 mt-1">revenue via official orange training apparel</p>
+                        </div>
                     </div>
 
-                    <!-- Personality Traits Pills -->
-                    <div class="pt-2 flex flex-wrap gap-2">
-                        <span class="px-3.5 py-1.5 rounded-full bg-white studio-border font-grotesk font-bold text-xs uppercase">Curious</span>
-                        <span class="px-3.5 py-1.5 rounded-full bg-acid studio-border font-grotesk font-bold text-xs uppercase">Ambitious</span>
-                        <span class="px-3.5 py-1.5 rounded-full bg-white studio-border font-grotesk font-bold text-xs uppercase">Adaptable</span>
-                        <span class="px-3.5 py-1.5 rounded-full bg-electric text-white studio-border font-grotesk font-bold text-xs uppercase">Expressive</span>
-                        <span class="px-3.5 py-1.5 rounded-full bg-white studio-border font-grotesk font-bold text-xs uppercase">Collaborative</span>
-                        <span class="px-3.5 py-1.5 rounded-full bg-blaze text-white studio-border font-grotesk font-bold text-xs uppercase">Continuously Evolving</span>
+                    <div class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-3 text-xs font-medium text-neutral-500">Jul 2025 – Nov 2025</div>
+                        <div class="md:col-span-6 space-y-1">
+                            <h3 class="font-bold text-xl sm:text-2xl text-obsidian">Coordinator of Public Relations</h3>
+                            <p class="text-xs font-semibold text-neutral-500">FISIP Shark Tank 2025</p>
+                            <p class="text-xs sm:text-sm text-neutral-700 pt-1">Secured 15 university media partnerships, recruited 5 student entrepreneurial teams, and onboarded 2 investor groups.</p>
+                        </div>
+                        <div class="md:col-span-3 md:text-right">
+                            <div class="font-extrabold text-4xl sm:text-5xl text-plum tracking-tight">
+                                IDR <span class="metric-counter" data-target="300">300</span>M
+                            </div>
+                            <p class="text-[11px] text-neutral-500 mt-1">combined investor pool secured</p>
+                        </div>
+                    </div>
+
+                    <div class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-3 text-xs font-medium text-neutral-500">Mar 2025 – Dec 2025</div>
+                        <div class="md:col-span-6 space-y-1">
+                            <h3 class="font-bold text-xl sm:text-2xl text-obsidian">Project Officer — Forum Lingkar Ekotif</h3>
+                            <p class="text-xs font-semibold text-neutral-500">BEM FISIP UNDIP</p>
+                            <p class="text-xs sm:text-sm text-neutral-700 pt-1">Led a 12-member cross-functional team across 4 divisions and executed 3 major event series on schedule.</p>
+                        </div>
+                        <div class="md:col-span-3 md:text-right">
+                            <div class="font-extrabold text-4xl sm:text-5xl text-plum tracking-tight">
+                                <span class="metric-counter" data-target="12">12</span> Team
+                            </div>
+                            <p class="text-[11px] text-neutral-500 mt-1">across 4 divisions • 3 event series</p>
+                        </div>
+                    </div>
+
+                    <div class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-3 text-xs font-medium text-neutral-500">Feb 2025 – Jan 2026</div>
+                        <div class="md:col-span-6 space-y-1">
+                            <h3 class="font-bold text-xl sm:text-2xl text-obsidian">Marketing & Communication Staff</h3>
+                            <p class="text-xs font-semibold text-neutral-500">BEM FISIP UNDIP (23 Staff Cohort)</p>
+                            <p class="text-xs sm:text-sm text-neutral-700 pt-1">Supported promotional campaigns, content communication, and audience engagement across division programs.</p>
+                        </div>
+                        <div class="md:col-span-3 md:text-right">
+                            <div class="font-extrabold text-4xl sm:text-5xl text-plum tracking-tight">
+                                3.8/4.0
+                            </div>
+                            <p class="text-[11px] text-neutral-500 mt-1">performance evaluation score (23 staff)</p>
+                        </div>
                     </div>
                 </div>
 
+                <div class="mt-8">
+                    <button onclick="switchPageView('experience')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-obsidian text-cream text-xs font-bold hover:bg-plum transition-colors cursor-pointer">
+                        <span>Full experience →</span>
+                    </button>
+                </div>
             </div>
         </section>
 
-        <!-- =====================================================================
-             SECTION 3: CREATIVE PORTFOLIO — THE MAIN ATTRACTION
-        ====================================================================== -->
-        <section id="works" class="py-20 sm:py-28 bg-ink text-paper studio-border-t studio-border-b">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <!-- Header + Filter Controls -->
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-12 border-b border-white/15">
+        <!-- FEATURED WORK* HORIZONTAL PREVIEW STRIP -->
+        <section class="bg-obsidian text-cream py-20 sm:py-28 px-6 sm:px-10 lg:px-14 border-t border-white/10">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
                     <div>
-                        <p class="font-mono text-xs font-bold uppercase tracking-widest text-acid">
-                            02 // SELECTED CREATIVE ARCHIVE
-                        </p>
-                        <h2 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight mt-2 leading-none">
-                            CREATIVE <span class="text-blaze">WORKS.</span>
+                        <h2 class="font-bold text-3xl sm:text-5xl tracking-tight">
+                            featured work<span class="text-tangerine">*</span>
                         </h2>
-                        <p class="text-sm sm:text-base text-neutral-300 mt-3 max-w-xl">
-                            An evolving showcase of visual communication, social campaigns, video storytelling, graphic experiments, and lens documentation. Click any slot to upload your own visuals or inspect the creative breakdown.
+                        <p class="text-xs text-neutral-400 mt-2">
+                            [ Hover or focus a card to flip it: creative output on the front, the business brief behind it. Click to open the project. ]
                         </p>
                     </div>
-
-                    <!-- Interactive Category Filters -->
-                    <div class="flex flex-wrap gap-2" id="portfolio-filters">
-                        <button onclick="filterWorks('all', this)" class="work-filter-btn px-4 py-2.5 rounded-xl bg-acid text-ink font-grotesk font-bold text-xs uppercase tracking-wider transition-all">
-                            All Works (08)
-                        </button>
-                        <button onclick="filterWorks('social', this)" class="work-filter-btn px-4 py-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20 font-grotesk font-bold text-xs uppercase tracking-wider transition-all">
-                            A. Social & Digital
-                        </button>
-                        <button onclick="filterWorks('video', this)" class="work-filter-btn px-4 py-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20 font-grotesk font-bold text-xs uppercase tracking-wider transition-all">
-                            B. Video & Motion
-                        </button>
-                        <button onclick="filterWorks('design', this)" class="work-filter-btn px-4 py-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20 font-grotesk font-bold text-xs uppercase tracking-wider transition-all">
-                            C. Graphic Design
-                        </button>
-                        <button onclick="filterWorks('photo', this)" class="work-filter-btn px-4 py-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20 font-grotesk font-bold text-xs uppercase tracking-wider transition-all">
-                            D. Photography
-                        </button>
-                    </div>
+                    <button onclick="switchPageView('projects')" class="self-start md:self-auto px-4 py-2 rounded-md border border-white/25 text-xs font-bold hover:border-tangerine hover:text-tangerine transition-colors cursor-pointer">
+                        View all 08 projects →
+                    </button>
                 </div>
 
-                <!-- ASYMMETRIC EDITORIAL GALLERY GRID -->
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-8" id="works-grid">
-
-                    <!-- ITEM A1 (LARGE FEATURED): SOCIAL MEDIA & DIGITAL MARKETING CASE STUDY -->
-                    <article data-category="social" class="work-item md:col-span-7 bg-slatewire rounded-2xl border-2 border-white/20 overflow-hidden flex flex-col justify-between group reveal-up">
-                        <div class="relative aspect-[16/10] w-full bg-neutral-900 overflow-hidden editable-slot">
-                            <img id="slot-work-social-1"
-                                 src="assets/Creative Economy & Division Campaign System.png"
-                                 onerror="this.src='https://placehold.co/1100x690/1D4ED8/FFFFFF?text=assets%2FCreative+Economy+%26+Division+Campaign+System.png'"
-                                 alt="BEM FISIP UNDIP Creative Economy Social Campaign"
-                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                            
-                            <div class="absolute top-3.5 left-3.5 flex flex-wrap gap-2">
-                                <span class="px-3 py-1 rounded-full bg-electric text-white font-mono text-[11px] font-bold uppercase">
-                                    A // Social Media & Digital Marketing
-                                </span>
-                                <span class="px-3 py-1 rounded-full bg-ink/80 text-acid font-mono text-[11px] font-bold">
-                                    CASE STUDY
-                                </span>
-                            </div>
-
-                            <button onclick="triggerDirectUpload('slot-work-social-1', 'Social Campaign Visual')"
-                                    class="slot-edit-badge opacity-90 sm:opacity-0 transition-all absolute top-3.5 right-3.5 px-3 py-1.5 rounded-lg bg-acid text-ink font-grotesk font-bold text-[11px] uppercase studio-border">
-                                + Replace Visual
-                            </button>
-                        </div>
-
-                        <div class="p-6 sm:p-7 space-y-4">
-                            <div class="flex flex-wrap items-start justify-between gap-3">
-                                <div>
-                                    <h3 class="font-display font-bold text-2xl text-white">
-                                        Creative Economy & Division Campaign System
-                                    </h3>
-                                    <p class="font-mono text-xs text-neutral-400 mt-1">
-                                        BEM FISIP UNDIP • Instagram Feed, Carousels & Event Promotion
-                                    </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Preview 1 -->
+                    <div onclick="openProjectLightbox('Creative Economy & Division Campaign System', 'Social Media & Digital Marketing • 2026', 'image', 'assets/Creative Economy & Division Campaign System.png', 'Designed cohesive campaign visuals, Instagram feed layouts, and promotional carousels for BEM FISIP UNDIP Creative Economy Division—supporting 10 strategic programs and student entrepreneurship initiatives.')"
+                         class="cursor-pointer group">
+                        <div class="flip-card aspect-[3/4] w-full">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front bg-neutral-900 border border-white/15">
+                                    <img src="assets/Creative Economy & Division Campaign System.png" onerror="this.src='https://placehold.co/600x800/171717/F37021?text=Creative+Economy+System'" alt="Ekotif Campaign" class="w-full h-full object-cover">
                                 </div>
-                                <button onclick="openCaseStudy('social1')" class="px-4 py-2 rounded-xl bg-acid text-ink font-grotesk font-bold text-xs uppercase tracking-wider hover:bg-blaze hover:text-white transition-colors shrink-0">
-                                    Read Case Study →
-                                </button>
-                            </div>
-                            <p class="text-sm text-neutral-300 leading-relaxed">
-                                End-to-end social media communication, carousel storytelling, and promotional rollout supporting 10 division programs and student entrepreneurship initiatives.
-                            </p>
-                        </div>
-                    </article>
-
-                    <!-- ITEM B1 (TALL CINEMATIC REEL): VIDEO EDITING & MOTION -->
-                    <article data-category="video" class="work-item md:col-span-5 bg-slatewire rounded-2xl border-2 border-white/20 overflow-hidden flex flex-col justify-between group reveal-up">
-                        <div class="relative aspect-[4/5] w-full bg-black overflow-hidden editable-slot">
-                            <!-- Editable Video/Thumbnail Slot -->
-                            <video id="slot-work-video-1"
-                                   src="assets/Event Recap and Vertical Reels.mov"
-                                   poster="assets/Organizational Moment.jpg"
-                                   muted
-                                   loop
-                                   playsinline
-                                   onmouseover="this.play()"
-                                   onmouseout="this.pause()"
-                                   class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                            </video>
-
-                            <div class="absolute top-3.5 left-3.5">
-                                <span class="px-3 py-1 rounded-full bg-blaze text-white font-mono text-[11px] font-bold uppercase">
-                                    B // Video & Motion
-                                </span>
-                            </div>
-
-                            <button onclick="triggerDirectUpload('slot-work-video-1', 'Video Thumbnail / Frame')"
-                                    class="slot-edit-badge opacity-90 sm:opacity-0 transition-all absolute top-3.5 right-3.5 px-3 py-1.5 rounded-lg bg-acid text-ink font-grotesk font-bold text-[11px] uppercase studio-border">
-                                + Replace Visual
-                            </button>
-
-                            <!-- Playable Video Preview Trigger -->
-                            <button onclick="openVideoModal('Event Recap & Vertical Reels', 'Edited in Adobe Premiere Pro & CapCut — dynamic pacing, beat-synced transitions, and promotional storytelling for EKOTIF BEM FISIP 2026.', 'assets/Event Recap and Vertical Reels.mov')"
-                                    class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-acid text-ink flex items-center justify-center studio-border hard-shadow-sm hover:scale-110 transition-transform"
-                                    aria-label="Preview Video Details">
-                                <i data-lucide="play" class="w-7 h-7 fill-ink ml-0.5"></i>
-                            </button>
-                        </div>
-
-                        <div class="p-6 space-y-2">
-                            <div class="flex items-center justify-between">
-                                <h3 class="font-display font-bold text-xl text-white">Event Recaps & Vertical Reels</h3>
-                                <span class="font-mono text-[11px] text-acid">PREMIERE // CAPCUT</span>
-                            </div>
-                            <p class="text-xs sm:text-sm text-neutral-300">
-                                Fast-paced promotional reels, event aftermovies, and short-form vertical storytelling engineered for high retention.
-                            </p>
-                        </div>
-                    </article>
-
-                    <!-- ITEM C1 (GRAPHIC DESIGN): POSTER & EDITORIAL LAYOUT -->
-                    <article data-category="design" class="work-item md:col-span-5 bg-slatewire rounded-2xl border-2 border-white/20 overflow-hidden flex flex-col justify-between group reveal-up">
-                        <div class="relative aspect-[4/4] w-full bg-neutral-900 overflow-hidden editable-slot">
-                            <img id="slot-work-design-1"
-                                 src="assets/Key Visuals, Posters and Deck Systems.png"
-                                 onerror="this.src='https://placehold.co/800x800/CCFF00/0C0C0E?text=assets%2FKey+Visuals%2C+Posters+and+Deck+Systems.png'"
-                                 alt="Key Visuals, Posters and Deck Systems"
-                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                            <div class="absolute top-3.5 left-3.5">
-                                <span class="px-3 py-1 rounded-full bg-acid text-ink font-mono text-[11px] font-bold uppercase">
-                                    C // Graphic Design
-                                </span>
-                            </div>
-                            <button onclick="triggerDirectUpload('slot-work-design-1', 'Graphic Design Artwork')"
-                                    class="slot-edit-badge opacity-90 sm:opacity-0 transition-all absolute top-3.5 right-3.5 px-3 py-1.5 rounded-lg bg-white text-ink font-grotesk font-bold text-[11px] uppercase studio-border">
-                                + Replace Visual
-                            </button>
-                        </div>
-                        <div class="p-6 space-y-3">
-                            <div class="flex items-center justify-between gap-2">
-                                <h3 class="font-display font-bold text-xl text-white">Key Visuals, Posters & Deck Systems</h3>
-                                <button onclick="openCaseStudy('design1')" class="text-xs font-mono font-bold text-acid hover:underline shrink-0">
-                                    DETAILS ↗
-                                </button>
-                            </div>
-                            <p class="text-xs sm:text-sm text-neutral-300">
-                                Promotional posters, event key visuals, pitch decks, and experimental typography crafted in Adobe Photoshop and Canva.
-                            </p>
-                        </div>
-                    </article>
-
-                    <!-- ITEM D1 (PHOTOGRAPHY WIDE): VISUAL DOCUMENTATION -->
-                    <article data-category="photo" class="work-item md:col-span-7 bg-slatewire rounded-2xl border-2 border-white/20 overflow-hidden flex flex-col justify-between group reveal-up">
-                        <div class="relative aspect-[16/10] w-full bg-neutral-900 overflow-hidden editable-slot">
-                            <img id="slot-work-photo-1"
-                                 src="assets/Event and Lifestyle Photography.jpg"
-                                 onerror="this.src='https://placehold.co/1100x690/1E1E24/CCFF00?text=assets%2FEvent+and+Lifestyle+Photography.jpg'"
-                                 alt="Event and Lifestyle Photography Documentation"
-                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                            <div class="absolute top-3.5 left-3.5">
-                                <span class="px-3 py-1 rounded-full bg-paper text-ink font-mono text-[11px] font-bold uppercase">
-                                    D // Photography & Documentation
-                                </span>
-                            </div>
-                            <button onclick="triggerDirectUpload('slot-work-photo-1', 'Photography Showcase')"
-                                    class="slot-edit-badge opacity-90 sm:opacity-0 transition-all absolute top-3.5 right-3.5 px-3 py-1.5 rounded-lg bg-acid text-ink font-grotesk font-bold text-[11px] uppercase studio-border">
-                                + Replace Visual
-                            </button>
-                        </div>
-                        <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div>
-                                <h3 class="font-display font-bold text-2xl text-white">Event, Portrait & Lifestyle Frames</h3>
-                                <p class="text-sm text-neutral-300 mt-1">
-                                    Capturing candid human energy, stage moments, and visual stories across campus events and creative sessions.
-                                </p>
-                            </div>
-                            <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-white/10 text-acid shrink-0">
-                                35MM // EDITORIAL EYE
-                            </span>
-                        </div>
-                    </article>
-
-                    <!-- ROW 3: 4 COMPACT EDITORIAL SLOTS (A2, B2, C2, D2) -->
-                    <!-- A2: FISIP Shark Tank Campaign -->
-                    <article data-category="social" class="work-item md:col-span-3 bg-slatewire rounded-2xl border border-white/15 overflow-hidden group reveal-up">
-                        <div class="relative aspect-square bg-neutral-900 editable-slot overflow-hidden">
-                            <img id="slot-work-social-2"
-                                 src="assets/Shark tank PR & Media kit.jpeg"
-                                 onerror="this.src='https://placehold.co/600x600/2563EB/CCFF00?text=assets%2FShark+tank+PR+%26+Media+kit.jpeg'"
-                                 alt="FISIP Shark Tank PR and Brand Communication"
-                                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
-                            <button onclick="triggerDirectUpload('slot-work-social-2', 'Shark Tank PR Visual')"
-                                    class="slot-edit-badge opacity-90 sm:opacity-0 transition-all absolute top-2 right-2 px-2 py-1 rounded bg-acid text-ink font-grotesk font-bold text-[10px] uppercase studio-border">
-                                + Edit
-                            </button>
-                        </div>
-                        <div class="p-4">
-                            <span class="font-mono text-[10px] text-electric uppercase font-bold">A // PR & Campaign</span>
-                            <h4 class="font-grotesk font-bold text-base text-white mt-1">FISIP Shark Tank Media & Outreach</h4>
-                            <button onclick="openCaseStudy('social2')" class="mt-2 text-[11px] font-mono text-acid hover:underline">
-                                View Breakdown →
-                            </button>
-                        </div>
-                    </article>
-
-                    <!-- B2: Promotional & Educational Video -->
-                    <article data-category="video" class="work-item md:col-span-3 bg-slatewire rounded-2xl border border-white/15 overflow-hidden group reveal-up">
-                        <div class="relative aspect-square bg-neutral-900 editable-slot overflow-hidden">
-                            <video id="slot-work-video-2"
-                                   src="assets/Promo and Product Video (3).mp4"
-                                   poster="assets/Potrait and Product Shots.jpeg"
-                                   muted
-                                   loop
-                                   playsinline
-                                   onmouseover="this.play()"
-                                   onmouseout="this.pause()"
-                                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            </video>
-                            <button onclick="triggerDirectUpload('slot-work-video-2', 'Promo Video Cover')"
-                                    class="slot-edit-badge opacity-90 sm:opacity-0 transition-all absolute top-2 right-2 px-2 py-1 rounded bg-acid text-ink font-grotesk font-bold text-[10px] uppercase studio-border">
-                                + Edit
-                            </button>
-                            <button onclick="openVideoModal('Apparel & Program Promo Cut', 'Promotional teaser and product showcase video produced for Creative Economy division launches.', 'assets/Promo and Product Video (3).mp4')"
-                                    class="absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full bg-acid text-ink flex items-center justify-center studio-border hover:scale-110 transition-transform"
-                                    aria-label="Play Promo Video">
-                                <i data-lucide="play" class="w-4 h-4 fill-ink ml-0.5"></i>
-                            </button>
-                        </div>
-                        <div class="p-4">
-                            <span class="font-mono text-[10px] text-blaze uppercase font-bold">B // Motion & Teaser</span>
-                            <h4 class="font-grotesk font-bold text-base text-white mt-1">Apparel & Program Promo Videos</h4>
-                            <p class="text-xs text-neutral-400 mt-1">Short-form product & campaign cuts</p>
-                        </div>
-                    </article>
-
-                    <!-- C2: Brand & Social Graphics -->
-                    <article data-category="design" class="work-item md:col-span-3 bg-slatewire rounded-2xl border border-white/15 overflow-hidden group reveal-up">
-                        <div class="relative aspect-square bg-neutral-900 editable-slot overflow-hidden">
-                            <img id="slot-work-design-2"
-                                 src="assets/Social Grapics & Branding Cards.jpg"
-                                 onerror="this.src='https://placehold.co/600x600/CCFF00/0C0C0E?text=assets%2FSocial+Grapics+%26+Branding+Cards.jpg'"
-                                 alt="Social Media Graphics and Branding"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <button onclick="triggerDirectUpload('slot-work-design-2', 'Social Graphics Visual')"
-                                    class="slot-edit-badge opacity-90 sm:opacity-0 transition-all absolute top-2 right-2 px-2 py-1 rounded bg-acid text-ink font-grotesk font-bold text-[10px] uppercase studio-border">
-                                + Edit
-                            </button>
-                        </div>
-                        <div class="p-4">
-                            <span class="font-mono text-[10px] text-acid uppercase font-bold">C // Visual Identity</span>
-                            <h4 class="font-grotesk font-bold text-base text-white mt-1">Modular IG Carousels & Layouts</h4>
-                            <p class="text-xs text-neutral-400 mt-1">Editorial grid & visual storytelling</p>
-                        </div>
-                    </article>
-
-                    <!-- D2: Portrait & Product Shots -->
-                    <article data-category="photo" class="work-item md:col-span-3 bg-slatewire rounded-2xl border border-white/15 overflow-hidden group reveal-up">
-                        <div class="relative aspect-square bg-neutral-900 editable-slot overflow-hidden">
-                            <img id="slot-work-photo-2"
-                                 src="assets/Potrait and Product Shots.jpeg"
-                                 onerror="this.src='https://placehold.co/600x600/F4F2EC/0C0C0E?text=assets%2FPotrait+and+Product+Shots.jpeg'"
-                                 alt="Portrait and Product Photography"
-                                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
-                            <button onclick="triggerDirectUpload('slot-work-photo-2', 'Portrait / Product Photo')"
-                                    class="slot-edit-badge opacity-90 sm:opacity-0 transition-all absolute top-2 right-2 px-2 py-1 rounded bg-acid text-ink font-grotesk font-bold text-[10px] uppercase studio-border">
-                                + Edit
-                            </button>
-                        </div>
-                        <div class="p-4">
-                            <span class="font-mono text-[10px] text-paper uppercase font-bold">D // Lens Archive</span>
-                            <h4 class="font-grotesk font-bold text-base text-white mt-1">Portrait & Product Documentation</h4>
-                            <p class="text-xs text-neutral-400 mt-1">Apparel lookbook & speaker portraits</p>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             SECTION 4: SELECTED EXPERIENCE — EDITORIAL CREATIVE JOURNEY
-        ====================================================================== -->
-        <section id="journey" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                
-                <!-- Left Sticky Editorial Column -->
-                <div class="lg:col-span-4 lg:sticky lg:top-24 self-start space-y-6 reveal-up">
-                    <p class="font-mono text-xs font-bold uppercase tracking-widest text-blaze">
-                        03 // SELECTED EXPERIENCE
-                    </p>
-                    <h2 class="font-display font-extrabold text-4xl sm:text-5xl uppercase leading-[1.02]">
-                        LEADING TEAMS, BUILDING <span class="text-electric">ECOSYSTEMS.</span>
-                    </h2>
-                    <p class="text-sm sm:text-base text-neutral-700 leading-relaxed">
-                        My creative instincts are backed by real operational execution—supervising programs, managing commercial apparel lines, securing investor pools, and leading cross-functional teams at <strong class="text-ink">BEM FISIP UNDIP</strong>.
-                    </p>
-
-                    <!-- Editable Organizational Highlight Photo -->
-                    <div class="rounded-2xl overflow-hidden studio-border hard-shadow bg-white aspect-[4/3] relative editable-slot group">
-                        <img id="slot-journey-photo"
-                             src="assets/Organizational Moment.jpg"
-                             onerror="this.src='https://placehold.co/800x600/0C0C0E/CCFF00?text=assets%2FOrganizational+Moment.jpg'"
-                             alt="BEM FISIP UNDIP Creative Economy Leadership"
-                             class="w-full h-full object-cover">
-                        <button onclick="triggerDirectUpload('slot-journey-photo', 'Organizational Highlight Photo')"
-                                class="slot-edit-badge opacity-90 sm:opacity-0 transition-all absolute top-3 right-3 px-2.5 py-1 rounded-md bg-acid text-ink font-grotesk font-bold text-[10px] uppercase studio-border">
-                            + Photo
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Right 8 Cols: Asymmetric Editorial Timeline -->
-                <div class="lg:col-span-8 space-y-6">
-                    
-                    <!-- Experience 01 -->
-                    <div class="p-6 sm:p-8 rounded-2xl bg-white studio-border hard-shadow reveal-up">
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 studio-border-b">
-                            <span class="px-3 py-1 rounded-full bg-acid text-ink font-mono text-xs font-bold uppercase studio-border">
-                                FEB 2026 – PRESENT
-                            </span>
-                            <span class="font-mono text-xs font-bold text-electric uppercase">
-                                BEM FISIP UNDIP
-                            </span>
-                        </div>
-                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl uppercase">
-                            Vice Head of Creative Economy Division
-                        </h3>
-                        <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-neutral-800">
-                            <li class="p-3 rounded-xl bg-paper studio-border">
-                                <strong class="font-grotesk text-ink block">10 Strategic Programs</strong>
-                                Supervised initiatives aligned with the division's annual grand design.
-                            </li>
-                            <li class="p-3 rounded-xl bg-paper studio-border">
-                                <strong class="font-grotesk text-blaze block">~IDR 68 Million Revenue</strong>
-                                Oversaw division business unit via official orange training apparel sales.
-                            </li>
-                            <li class="p-3 rounded-xl bg-paper studio-border">
-                                <strong class="font-grotesk text-ink block">52 Student Business Owners</strong>
-                                Supported and nurtured an active campus entrepreneurial ecosystem.
-                            </li>
-                            <li class="p-3 rounded-xl bg-paper studio-border">
-                                <strong class="font-grotesk text-electric block">Best Division Award 2026</strong>
-                                Established 6 external stakeholder partnerships & won Best Creative Economy Division across UNDIP.
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Experience 02 -->
-                    <div class="p-6 sm:p-8 rounded-2xl bg-white studio-border hover:hard-shadow transition-shadow reveal-up">
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 studio-border-b">
-                            <span class="font-mono text-xs font-bold uppercase text-neutral-600">JUL 2025 – NOV 2025</span>
-                            <span class="px-2.5 py-0.5 rounded bg-blaze text-white font-mono text-[11px] font-bold">IDR 300M POOL</span>
-                        </div>
-                        <h3 class="font-display font-bold text-xl sm:text-2xl uppercase">
-                            Coordinator of Public Relations — FISIP Shark Tank
-                        </h3>
-                        <p class="text-sm text-neutral-700 mt-2">
-                            Secured <strong class="text-ink">15 media partnerships</strong>, brought in <strong class="text-ink">2 investor groups with a combined IDR 300 million investment pool</strong>, and recruited <strong class="text-ink">5 student entrepreneurial teams</strong>.
-                        </p>
-                    </div>
-
-                    <!-- Experience 03 -->
-                    <div class="p-6 sm:p-8 rounded-2xl bg-white studio-border hover:hard-shadow transition-shadow reveal-up">
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 studio-border-b">
-                            <span class="font-mono text-xs font-bold uppercase text-neutral-600">MAR 2025 – DEC 2025</span>
-                            <span class="px-2.5 py-0.5 rounded bg-electric text-white font-mono text-[11px] font-bold">12-MEMBER TEAM</span>
-                        </div>
-                        <h3 class="font-display font-bold text-xl sm:text-2xl uppercase">
-                            Project Officer — Forum Lingkar Ekotif
-                        </h3>
-                        <p class="text-sm text-neutral-700 mt-2">
-                            Led a <strong class="text-ink">12-member cross-functional team across 4 divisions</strong> and executed <strong class="text-ink">3 major event series</strong> according to established timelines.
-                        </p>
-                    </div>
-
-                    <!-- Experience 04 -->
-                    <div class="p-6 sm:p-8 rounded-2xl bg-white studio-border hover:hard-shadow transition-shadow reveal-up">
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 studio-border-b">
-                            <span class="font-mono text-xs font-bold uppercase text-neutral-600">FEB 2025 – JAN 2026</span>
-                            <span class="px-2.5 py-0.5 rounded bg-acid text-ink font-mono text-[11px] font-bold studio-border">SCORE: 3.8 / 4.0</span>
-                        </div>
-                        <h3 class="font-display font-bold text-xl sm:text-2xl uppercase">
-                            Marketing & Communication Staff — BEM FISIP UNDIP
-                        </h3>
-                        <p class="text-sm text-neutral-700 mt-2">
-                            Supported promotional initiatives and marketing communication across division programs, achieving a <strong class="text-ink">3.8/4.0 performance evaluation score among 23 staff members</strong>.
-                        </p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             SECTION 5: CREATIVE TOOLS & SKILLS (TYPOGRAPHIC MATRIX)
-        ====================================================================== -->
-        <section id="toolkit" class="py-20 sm:py-28 bg-electric text-white studio-border-t studio-border-b grain-overlay">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-3xl mb-14 reveal-up">
-                    <p class="font-mono text-xs font-bold uppercase tracking-widest text-acid">
-                        04 // CREATIVE STACK & CAPABILITIES
-                    </p>
-                    <h2 class="font-display font-extrabold text-4xl sm:text-6xl uppercase leading-none mt-2">
-                        TOOLS OF <span class="text-acid">EXPRESSION</span> & EXECUTION.
-                    </h2>
-                </div>
-
-                <!-- Expressive Software & Skills Layout -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-                    
-                    <!-- VIDEO -->
-                    <div class="p-7 rounded-2xl bg-ink text-paper studio-border hard-shadow-acid reveal-up">
-                        <div class="flex items-center justify-between mb-6">
-                            <span class="font-mono text-xs uppercase text-blaze font-bold">01 // VIDEO</span>
-                            <i data-lucide="film" class="w-5 h-5 text-blaze"></i>
-                        </div>
-                        <div class="space-y-4">
-                            <div class="flex items-center gap-3.5 p-3 rounded-xl bg-white/5 border border-white/10">
-                                <span class="w-10 h-10 rounded-lg bg-[#00005B] text-[#9999FF] font-grotesk font-extrabold text-sm flex items-center justify-center border border-[#9999FF]/40">
-                                    Pr
-                                </span>
-                                <div>
-                                    <p class="font-grotesk font-bold text-base">Adobe Premiere Pro</p>
-                                    <p class="font-mono text-[11px] text-neutral-400">Timeline Editing & Storytelling</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3.5 p-3 rounded-xl bg-white/5 border border-white/10">
-                                <span class="w-10 h-10 rounded-lg bg-white text-ink font-grotesk font-extrabold text-sm flex items-center justify-center">
-                                    CC
-                                </span>
-                                <div>
-                                    <p class="font-grotesk font-bold text-base">CapCut</p>
-                                    <p class="font-mono text-[11px] text-neutral-400">Short-Form Reels & Dynamic Cuts</p>
+                                <div class="flip-card-back p-6 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider opacity-75">The brief:</span>
+                                        <p class="mt-3 font-bold text-base leading-snug">Build a bold visual identity and social campaign system for EKOTIF BEM FISIP 2026 across 10 programs.</p>
+                                    </div>
+                                    <div class="border-t border-black/20 pt-3 text-xs font-semibold">Click to open project →</div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- DESIGN -->
-                    <div class="p-7 rounded-2xl bg-ink text-paper studio-border hard-shadow-orange reveal-up">
-                        <div class="flex items-center justify-between mb-6">
-                            <span class="font-mono text-xs uppercase text-acid font-bold">02 // DESIGN</span>
-                            <i data-lucide="pen-tool" class="w-5 h-5 text-acid"></i>
-                        </div>
-                        <div class="space-y-4">
-                            <div class="flex items-center gap-3.5 p-3 rounded-xl bg-white/5 border border-white/10">
-                                <span class="w-10 h-10 rounded-lg bg-[#001E36] text-[#31A8FF] font-grotesk font-extrabold text-sm flex items-center justify-center border border-[#31A8FF]/40">
-                                    Ps
-                                </span>
-                                <div>
-                                    <p class="font-grotesk font-bold text-base">Adobe Photoshop</p>
-                                    <p class="font-mono text-[11px] text-neutral-400">Key Visuals & Photo Manipulation</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3.5 p-3 rounded-xl bg-white/5 border border-white/10">
-                                <span class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-400 to-violet-600 text-white font-grotesk font-extrabold text-sm flex items-center justify-center">
-                                    Cn
-                                </span>
-                                <div>
-                                    <p class="font-grotesk font-bold text-base">Canva</p>
-                                    <p class="font-mono text-[11px] text-neutral-400">Rapid Social Systems & Layouts</p>
-                                </div>
-                            </div>
+                        <div class="mt-3">
+                            <h3 class="font-bold text-sm text-cream group-hover:text-tangerine transition-colors">[ Ekotif Campaign System ]</h3>
+                            <p class="text-[11px] text-neutral-400">Social Media & Branding • 2026</p>
                         </div>
                     </div>
 
-                    <!-- PRODUCTIVITY -->
-                    <div class="p-7 rounded-2xl bg-ink text-paper studio-border hard-shadow reveal-up">
-                        <div class="flex items-center justify-between mb-6">
-                            <span class="font-mono text-xs uppercase text-sky-400 font-bold">03 // PRODUCTIVITY</span>
-                            <i data-lucide="layout-grid" class="w-5 h-5 text-sky-400"></i>
-                        </div>
-                        <div class="space-y-3">
-                            <div class="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 border border-white/10">
-                                <span class="w-9 h-9 rounded-lg bg-[#B7472A] text-white font-grotesk font-extrabold text-xs flex items-center justify-center">P</span>
-                                <p class="font-grotesk font-bold text-sm">Microsoft PowerPoint</p>
-                            </div>
-                            <div class="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 border border-white/10">
-                                <span class="w-9 h-9 rounded-lg bg-[#217346] text-white font-grotesk font-extrabold text-xs flex items-center justify-center">X</span>
-                                <div>
-                                    <p class="font-grotesk font-bold text-sm">Microsoft Excel</p>
-                                    <span class="font-mono text-[10px] text-acid uppercase">Intermediate</span>
+                    <!-- Preview 2 -->
+                    <div onclick="openProjectLightbox('Event Recap & Vertical Reels', 'Video Editing & Motion • Premiere Pro & CapCut', 'video', 'assets/Event Recap and Vertical Reels.mov', 'Dynamic event recap and vertical reel montage edited with beat-synced transitions, kinetic captions, and storytelling pacing to capture division highlights.')"
+                         class="cursor-pointer group">
+                        <div class="flip-card aspect-[3/4] w-full">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front bg-black border border-white/15 relative">
+                                    <video src="assets/Event Recap and Vertical Reels.mov" poster="assets/Organizational Moment.jpg" muted loop playsinline autoplay class="w-full h-full object-cover"></video>
+                                    <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-obsidian/80 text-tangerine text-[10px] font-bold">▶ REEL</span>
+                                </div>
+                                <div class="flip-card-back p-6 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider opacity-75">The brief:</span>
+                                        <p class="mt-3 font-bold text-base leading-snug">Turn multi-event documentation into an energetic vertical recap reel optimized for social retention.</p>
+                                    </div>
+                                    <div class="border-t border-black/20 pt-3 text-xs font-semibold">Click to play video →</div>
                                 </div>
                             </div>
-                            <div class="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 border border-white/10">
-                                <span class="w-9 h-9 rounded-lg bg-[#F2C811] text-ink font-grotesk font-extrabold text-xs flex items-center justify-center">BI</span>
-                                <p class="font-grotesk font-bold text-sm">Power BI</p>
-                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <h3 class="font-bold text-sm text-cream group-hover:text-tangerine transition-colors">[ Event Recap & Reels ]</h3>
+                            <p class="text-[11px] text-neutral-400">Video Editing & Motion • 2026</p>
                         </div>
                     </div>
 
-                </div>
+                    <!-- Preview 3 -->
+                    <div onclick="openProjectLightbox('Key Visuals, Posters & Deck Systems', 'Graphic Design & Visual Communication', 'image', 'assets/Key Visuals, Posters and Deck Systems.png', 'Comprehensive key visual explorations, event posters, and pitch deck templates developed for FISIP Shark Tank, Forum Lingkar Ekotif, and Creative Economy programs.')"
+                         class="cursor-pointer group">
+                        <div class="flip-card aspect-[3/4] w-full">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front bg-neutral-900 border border-white/15">
+                                    <img src="assets/Key Visuals, Posters and Deck Systems.png" onerror="this.src='https://placehold.co/600x800/171717/F37021?text=Key+Visuals+and+Decks'" alt="Key Visuals" class="w-full h-full object-cover">
+                                </div>
+                                <div class="flip-card-back p-6 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider opacity-75">The brief:</span>
+                                        <p class="mt-3 font-bold text-base leading-snug">Create modular key visuals, posters, and presentation deck systems across 2025–2026 initiatives.</p>
+                                    </div>
+                                    <div class="border-t border-black/20 pt-3 text-xs font-semibold">Click to open project →</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <h3 class="font-bold text-sm text-cream group-hover:text-tangerine transition-colors">[ Key Visuals & Deck System ]</h3>
+                            <p class="text-[11px] text-neutral-400">Graphic Design • 2025–2026</p>
+                        </div>
+                    </div>
 
-                <!-- Creative & Professional Core Competencies Ribbon -->
-                <div class="p-7 sm:p-8 rounded-2xl bg-paper text-ink studio-border hard-shadow reveal-up">
-                    <p class="font-mono text-xs font-bold uppercase tracking-widest text-neutral-500 mb-4">
-                        CREATIVE & PROFESSIONAL SKILLS
-                    </p>
-                    <div class="flex flex-wrap gap-2.5 sm:gap-3">
-                        <span class="px-4 py-2 rounded-xl bg-white studio-border font-grotesk font-bold text-xs sm:text-sm uppercase">Social Media Management</span>
-                        <span class="px-4 py-2 rounded-xl bg-acid studio-border font-grotesk font-bold text-xs sm:text-sm uppercase">Content Planning</span>
-                        <span class="px-4 py-2 rounded-xl bg-white studio-border font-grotesk font-bold text-xs sm:text-sm uppercase">Visual Communication</span>
-                        <span class="px-4 py-2 rounded-xl bg-blaze text-white studio-border font-grotesk font-bold text-xs sm:text-sm uppercase">Marketing Communication</span>
-                        <span class="px-4 py-2 rounded-xl bg-white studio-border font-grotesk font-bold text-xs sm:text-sm uppercase">Public Relations</span>
-                        <span class="px-4 py-2 rounded-xl bg-ink text-acid studio-border font-grotesk font-bold text-xs sm:text-sm uppercase">Video Editing</span>
-                        <span class="px-4 py-2 rounded-xl bg-white studio-border font-grotesk font-bold text-xs sm:text-sm uppercase">Project Coordination</span>
-                        <span class="px-4 py-2 rounded-xl bg-white studio-border font-grotesk font-bold text-xs sm:text-sm uppercase">Creative Collaboration</span>
+                    <!-- Preview 4 -->
+                    <div onclick="openProjectLightbox('FISIP Shark Tank PR & Media Kit', 'Public Relations & External Outreach • IDR 300M Investor Pool', 'image', 'assets/Shark tank PR & Media kit.jpeg', 'Promotional poster, registration timeline, and external PR kit for FISIP Shark Tank Batch 2—securing 15 university media partnerships and 2 investor groups with IDR 300M combined pool.')"
+                         class="cursor-pointer group">
+                        <div class="flip-card aspect-[3/4] w-full">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front bg-neutral-900 border border-white/15">
+                                    <img src="assets/Shark tank PR & Media kit.jpeg" onerror="this.src='https://placehold.co/600x800/171717/F37021?text=Shark+Tank+PR+Kit'" alt="Shark Tank" class="w-full h-full object-cover object-top">
+                                </div>
+                                <div class="flip-card-back p-6 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider opacity-75">The brief:</span>
+                                        <p class="mt-3 font-bold text-base leading-snug">Attract student founders, 15 media partners, and IDR 300M investor groups for FISIP Shark Tank.</p>
+                                    </div>
+                                    <div class="border-t border-black/20 pt-3 text-xs font-semibold">Click to open project →</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <h3 class="font-bold text-sm text-cream group-hover:text-tangerine transition-colors">[ FISIP Shark Tank Media Kit ]</h3>
+                            <p class="text-[11px] text-neutral-400">Public Relations & Campaign • 2025</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- =====================================================================
-             SECTION 6: BEYOND CREATIVITY — MY BUSINESS SIDE (COMPLEMENTARY)
-        ====================================================================== -->
-        <section id="business" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-            <div class="p-8 sm:p-12 rounded-3xl bg-white studio-border hard-shadow reveal-up">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    
-                    <div class="lg:col-span-7 space-y-4">
-                        <span class="inline-block px-3 py-1 rounded-md bg-ink text-acid font-mono text-xs font-bold uppercase">
-                            05 // BEYOND CREATIVITY — THE BUSINESS LENS
-                        </span>
-                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl uppercase leading-tight">
-                            Understanding how businesses grow & how creative ideas create value.
-                        </h2>
-                        <p class="text-sm sm:text-base text-neutral-700 leading-relaxed">
-                            Alongside creative production, my Business Administration studies fuel an ongoing curiosity in <strong class="text-ink">Business Development, Strategic Management, Marketing, Corporate Finance, Investment, and Capital Markets</strong>. To observe real-world corporate governance and strategic decision-making, I have attended shareholder meetings of <strong class="text-ink">GoTo, Harum Energy, and Vale Indonesia</strong>.
-                        </p>
-                    </div>
-
-                    <div class="lg:col-span-5">
-                        <div class="p-6 rounded-2xl bg-paper studio-border space-y-3">
-                            <p class="font-mono text-xs font-bold uppercase text-neutral-500">Domains of Strategic Interest</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1.5 rounded-lg bg-white studio-border font-grotesk font-bold text-xs">Business Development</span>
-                                <span class="px-3 py-1.5 rounded-lg bg-white studio-border font-grotesk font-bold text-xs">Strategic Management</span>
-                                <span class="px-3 py-1.5 rounded-lg bg-white studio-border font-grotesk font-bold text-xs">Marketing</span>
-                                <span class="px-3 py-1.5 rounded-lg bg-white studio-border font-grotesk font-bold text-xs">Corporate Finance</span>
-                                <span class="px-3 py-1.5 rounded-lg bg-white studio-border font-grotesk font-bold text-xs">Investment</span>
-                                <span class="px-3 py-1.5 rounded-lg bg-white studio-border font-grotesk font-bold text-xs">Capital Markets</span>
-                            </div>
-                            <div class="pt-3 studio-border-t flex items-center justify-between text-xs font-mono text-neutral-600">
-                                <span>GMS OBSERVATION:</span>
-                                <span class="font-bold text-ink">GOTO • HRUM • INCO</span>
-                            </div>
-                        </div>
-                    </div>
-
+        <!-- HOME PHILOSOPHY TEASER -->
+        <section class="bg-cream text-obsidian py-24 sm:py-32 px-6 sm:px-10 lg:px-14">
+            <div class="max-w-5xl mx-auto">
+                <blockquote class="font-bold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.15] tracking-tight text-obsidian">
+                    “Good ideas deserve
+                    <span class="inline-block align-middle w-14 sm:w-20 h-7 sm:h-9 rounded-full bg-plum mx-1"></span>
+                    thoughtful execution, and meaningful work
+                    <span class="inline-block align-middle w-14 sm:w-20 h-7 sm:h-9 rounded-full bg-sand mx-1"></span>
+                    begins with <span class="font-serif italic text-plum font-semibold">curiosity.</span>”
+                </blockquote>
+                <div class="mt-7 flex flex-wrap items-center justify-between gap-4">
+                    <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-plum">— Personal Creative Philosophy</p>
+                    <button onclick="switchPageView('about')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-obsidian text-cream text-xs font-bold hover:bg-plum transition-colors cursor-pointer">
+                        <span>More About Me →</span>
+                    </button>
                 </div>
             </div>
         </section>
-
-        <!-- =====================================================================
-             SECTION 7: PERSONAL VISION — "ALWAYS IN PROGRESS."
-        ====================================================================== -->
-        <section id="vision" class="py-20 sm:py-28 bg-ink text-paper studio-border-t">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                    
-                    <div class="lg:col-span-5 space-y-5 reveal-up">
-                        <p class="font-mono text-xs font-bold uppercase tracking-widest text-blaze">
-                            06 // PERSONAL VISION
-                        </p>
-                        <h2 class="font-display font-extrabold text-5xl sm:text-6xl uppercase leading-[0.95]">
-                            ALWAYS IN <span class="text-acid">PROGRESS.</span>
-                        </h2>
-                        <p class="text-base text-neutral-300 leading-relaxed">
-                            I view my journey as an open canvas—continuously exploring new possibilities, sharpening creative craft, and building strategic fluency as I move toward graduation in December 2027.
-                        </p>
-                    </div>
-
-                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 reveal-up">
-                        <!-- Immediate Priorities -->
-                        <div class="p-7 rounded-2xl bg-slatewire border-2 border-acid">
-                            <span class="px-2.5 py-1 rounded bg-acid text-ink font-mono text-xs font-bold uppercase">
-                                NOW // IMMEDIATE PRIORITIES
-                            </span>
-                            <ul class="mt-5 space-y-3 font-grotesk text-sm sm:text-base text-white">
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-acid font-bold">→</span>
-                                    <span>Gaining professional internship experience</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-acid font-bold">→</span>
-                                    <span>Developing creative and technical skills</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-acid font-bold">→</span>
-                                    <span>Exploring digital marketing & content production</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-acid font-bold">→</span>
-                                    <span>Building a stronger professional network</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-acid font-bold">→</span>
-                                    <span>Learning how businesses operate from the inside</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- Long-Term Horizons -->
-                        <div class="p-7 rounded-2xl bg-slatewire border-2 border-blaze">
-                            <span class="px-2.5 py-1 rounded bg-blaze text-white font-mono text-xs font-bold uppercase">
-                                NEXT // LONG-TERM INTERESTS
-                            </span>
-                            <ul class="mt-5 space-y-3 font-grotesk text-sm sm:text-base text-white">
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-blaze font-bold">✦</span>
-                                    <span>Business Development</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-blaze font-bold">✦</span>
-                                    <span>Marketing and Corporate Strategy</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-blaze font-bold">✦</span>
-                                    <span>Finance and Investment</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-blaze font-bold">✦</span>
-                                    <span>Strategic & management-oriented career opportunities</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-blaze font-bold">✦</span>
-                                    <span>Potential future career opportunities at <strong>Bank Indonesia</strong> through the <strong>PCPM program</strong></span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             SECTION 8: CONTACT — "HAVE AN IDEA? LET'S MAKE IT HAPPEN."
-        ====================================================================== -->
-        <section id="contact" class="py-20 sm:py-28 bg-acid text-ink studio-border-t">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-                    
-                    <div class="lg:col-span-7 space-y-6">
-                        <p class="font-mono text-xs font-bold uppercase tracking-widest">
-                            07 // INITIATE COLLABORATION
-                        </p>
-                        <h2 class="font-display font-extrabold text-5xl sm:text-7xl uppercase leading-[0.94] tracking-tight">
-                            HAVE AN IDEA?<br>
-                            LET'S MAKE IT <span class="bg-ink text-acid px-3 py-1 inline-block rotate-1">HAPPEN.</span>
-                        </h2>
-                        <p class="font-sans text-base sm:text-lg font-medium max-w-xl">
-                            Open to creative collaborations, digital marketing projects, internship opportunities, and conversations where strategy meets visual storytelling.
-                        </p>
-                    </div>
-
-                    <div class="lg:col-span-5 space-y-4">
-                        <a href="mailto:mubaroqfaqih@gmail.com" class="w-full flex items-center justify-between p-5 rounded-2xl bg-ink text-paper font-grotesk font-bold text-base sm:text-lg studio-border hard-shadow-orange hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
-                            <span class="flex items-center gap-3 truncate">
-                                <i data-lucide="mail" class="w-5 h-5 text-acid shrink-0"></i>
-                                <span class="truncate">mubaroqfaqih@gmail.com</span>
-                            </span>
-                            <i data-lucide="arrow-up-right" class="w-5 h-5 text-acid shrink-0"></i>
-                        </a>
-
-                        <a href="https://linkedin.com/in/faqihal" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between p-5 rounded-2xl bg-white text-ink font-grotesk font-bold text-base sm:text-lg studio-border hard-shadow-sm hover:bg-electric hover:text-white transition-colors">
-                            <span class="flex items-center gap-3">
-                                <i data-lucide="linkedin" class="w-5 h-5 shrink-0"></i>
-                                <span>linkedin.com/in/faqihal</span>
-                            </span>
-                            <i data-lucide="external-link" class="w-5 h-5 shrink-0"></i>
-                        </a>
-
-                        <div class="grid grid-cols-2 gap-3 pt-1">
-                            <button onclick="downloadPortfolioSummary()" class="flex items-center justify-center gap-2 p-4 rounded-xl bg-blaze text-white font-grotesk font-bold text-xs sm:text-sm uppercase tracking-wider studio-border hard-shadow-sm hover:bg-ink transition-colors">
-                                <i data-lucide="download" class="w-4 h-4"></i>
-                                <span>Download CV Summary</span>
-                            </button>
-                            <button onclick="copyEmailAddress()" class="flex items-center justify-center gap-2 p-4 rounded-xl bg-paper text-ink font-grotesk font-bold text-xs sm:text-sm uppercase tracking-wider studio-border hard-shadow-sm hover:bg-white transition-colors">
-                                <i data-lucide="copy" class="w-4 h-4"></i>
-                                <span id="copy-label">Copy Email</span>
-                            </button>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Editorial Footer Bottom -->
-                <div class="mt-16 pt-8 studio-border-t flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs uppercase font-bold">
-                    <p>© 2026 FAQIH AL MUBAROK — INDONESIA</p>
-                    <p>BUSINESS MINDSET • CREATIVE INSTINCT</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Hidden File Input for Live Browser Image/Thumbnail Previewing -->
-    <input type="file" id="live-image-uploader" accept="image/*" class="hidden">
-
-    <!-- MODAL 1: CASE STUDY & CREATIVE BREAKDOWN MODAL -->
-    <div id="case-study-modal" class="hidden fixed inset-0 z-50 bg-ink/80 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-paper text-ink max-w-2xl w-full rounded-2xl studio-border hard-shadow-acid p-6 sm:p-8 max-h-[90vh] overflow-y-auto relative">
-            <button onclick="closeModal('case-study-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-ink text-white flex items-center justify-center hover:bg-blaze transition-colors">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-            <span id="cs-tag" class="px-3 py-1 rounded-full bg-electric text-white font-mono text-xs font-bold uppercase">CATEGORY</span>
-            <h3 id="cs-title" class="font-display font-extrabold text-2xl sm:text-3xl uppercase mt-3">Project Title</h3>
-            
-            <div class="mt-6 space-y-4 text-sm">
-                <div class="p-4 rounded-xl bg-white studio-border">
-                    <p class="font-mono text-xs font-bold uppercase text-blaze mb-1">01 // THE CONCEPT</p>
-                    <p id="cs-concept" class="text-neutral-800 leading-relaxed"></p>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="p-4 rounded-xl bg-white studio-border">
-                        <p class="font-mono text-xs font-bold uppercase text-electric mb-1">02 // TARGET AUDIENCE</p>
-                        <p id="cs-audience" class="text-neutral-800 leading-relaxed"></p>
-                    </div>
-                    <div class="p-4 rounded-xl bg-white studio-border">
-                        <p class="font-mono text-xs font-bold uppercase text-ink mb-1">03 // CONTENT & VISUAL DIRECTION</p>
-                        <p id="cs-direction" class="text-neutral-800 leading-relaxed"></p>
-                    </div>
-                </div>
-                <div class="p-4 rounded-xl bg-acid studio-border">
-                    <p class="font-mono text-xs font-bold uppercase text-ink mb-1">04 // MY CONTRIBUTION</p>
-                    <p id="cs-contribution" class="text-ink font-medium leading-relaxed"></p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL 2: VIDEO PREVIEW MODAL -->
-    <div id="video-modal" class="hidden fixed inset-0 z-50 bg-ink/85 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-slatewire text-white max-w-2xl w-full rounded-2xl border-2 border-acid hard-shadow-acid p-6 sm:p-8 relative">
-            <button onclick="closeVideoModal()" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-acid text-ink flex items-center justify-center hover:bg-blaze hover:text-white transition-colors">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-            <span class="px-3 py-1 rounded-full bg-blaze text-white font-mono text-xs font-bold uppercase">
-                B // VIDEO & MOTION PREVIEW
-            </span>
-            <h3 id="vid-title" class="font-display font-extrabold text-2xl uppercase mt-3">Video Title</h3>
-            <p id="vid-desc" class="text-sm text-neutral-300 mt-1"></p>
-
-            <div class="mt-5 rounded-xl overflow-hidden border border-white/20 aspect-video bg-black relative flex items-center justify-center">
-                <video id="vid-player" controls playsinline class="w-full h-full object-contain">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL 3: STUDIO MEDIA GUIDE MODAL (?edit=true) -->
-    <div id="media-guide-modal" class="hidden fixed inset-0 z-50 bg-ink/80 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-paper text-ink max-w-xl w-full rounded-2xl studio-border hard-shadow p-6 sm:p-8 relative">
-            <button onclick="closeModal('media-guide-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-ink text-white flex items-center justify-center hover:bg-blaze transition-colors">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-            <span class="px-3 py-1 rounded-full bg-acid text-ink font-mono text-xs font-bold uppercase studio-border">
-                STUDIO EDIT MODE
-            </span>
-            <h3 class="font-display font-extrabold text-2xl uppercase mt-3">Live Preview Image Customizer</h3>
-            <p class="text-sm text-neutral-700 mt-2 leading-relaxed">
-                Hover over any image frame on the page and click <strong>+ Replace Photo</strong> to test your local photos immediately. For permanent publishing on GitHub Pages, make sure all files are inside your <code>assets/</code> folder with matching filenames.
-            </p>
-        </div>
-    </div>
-
-    <!-- Floating Toast Notification -->
-    <div id="studio-toast" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 transition-all duration-300 bg-ink text-acid px-4 py-3 rounded-xl studio-border hard-shadow-sm font-grotesk font-bold text-xs uppercase flex items-center gap-2">
-        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-        <span id="studio-toast-text">Updated</span>
     </div>
 
     <!-- =====================================================================
-         INTERACTIVE STUDIO SCRIPTS
+         VIEW 2: ABOUT SLIDE (BANNER PORTRAIT + PHILOSOPHY + EDUCATION + TOOLS)
+    ====================================================================== -->
+    <div id="view-about" class="page-view">
+        <!-- Wide Portrait Banner with Overlapping Giant Name (Matches Reference Video) -->
+        <section class="relative bg-[#C9CDD4] text-obsidian overflow-hidden">
+            <div class="max-w-7xl mx-auto h-[380px] sm:h-[480px] relative flex items-end justify-end px-6 sm:px-14">
+                <img src="assets/Faqih Potrait.jpeg"
+                     onerror="this.src='https://placehold.co/900x700/C9CDD4/111111?text=Faqih+Al+Mubarok'"
+                     alt="Faqih Al Mubarok Editorial Banner"
+                     class="h-[92%] w-auto object-contain object-bottom">
+                <h1 class="absolute bottom-2 left-6 sm:left-14 font-extrabold text-5xl sm:text-7xl lg:text-[6.5rem] leading-[0.88] tracking-tighter uppercase text-obsidian/90 pointer-events-none">
+                    FAQIH AL MUBAROK
+                </h1>
+            </div>
+        </section>
+
+        <!-- Philosophy & Narrative -->
+        <section class="bg-cream text-obsidian py-20 sm:py-24 px-6 sm:px-10 lg:px-14">
+            <div class="max-w-5xl mx-auto space-y-12">
+                <div>
+                    <blockquote class="font-bold text-3xl sm:text-5xl leading-[1.15] tracking-tight text-obsidian">
+                        “Good ideas deserve
+                        <span class="inline-block align-middle w-14 sm:w-20 h-7 sm:h-9 rounded-full bg-plum mx-1"></span>
+                        thoughtful execution, and meaningful work
+                        <span class="inline-block align-middle w-14 sm:w-20 h-7 sm:h-9 rounded-full bg-sand mx-1"></span>
+                        begins with <span class="font-serif italic text-plum font-semibold">curiosity.</span>”
+                    </blockquote>
+                    <p class="mt-4 text-xs font-bold uppercase tracking-widest text-plum">— Personal Creative Philosophy</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4 border-t border-black/15">
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+                        <div class="aspect-[3/4] rounded-xl overflow-hidden border border-black/10">
+                            <img src="assets/Creative Process.jpeg" onerror="this.src='https://placehold.co/400x530/D4B895/111111?text=Stage+MC'" alt="Creative Process" class="w-full h-full object-cover object-top">
+                        </div>
+                        <div class="aspect-[3/4] rounded-xl overflow-hidden border border-black/10 mt-5">
+                            <img src="assets/PHOTO 2 About.jpeg" onerror="this.src='https://placehold.co/400x530/8B1E5B/FFFFFF?text=Strategy'" alt="Presentation Session" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 space-y-4 text-sm sm:text-base text-neutral-700 leading-relaxed">
+                        <p>
+                            I am a <strong class="text-obsidian">fifth-semester Business Administration student at Diponegoro University</strong> (Semarang, Indonesia) who enjoys exploring how businesses operate, how organizations develop strategies, and how creative communication delivers value.
+                        </p>
+                        <p>
+                            Through my journey in <strong class="text-obsidian">BEM FISIP UNDIP</strong> since 2025, I combine structured analytical thinking with visual storytelling, marketing communication, public relations, and creative economy leadership.
+                        </p>
+                        <p class="italic text-neutral-600 border-l-2 border-plum pl-3 text-sm">
+                            “I believe growth comes from the willingness to explore, the discipline to execute, and the courage to take on new challenges.”
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dark Education & Capital Market Band (Matches Reference Video) -->
+        <section class="bg-obsidian text-cream py-20 px-6 sm:px-10 lg:px-14">
+            <div class="max-w-5xl mx-auto space-y-12">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                    <div class="md:col-span-5">
+                        <h2 class="font-bold text-3xl sm:text-5xl tracking-tight">
+                            education<span class="text-tangerine">*</span>
+                        </h2>
+                    </div>
+                    <div class="md:col-span-7 space-y-2">
+                        <h3 class="font-bold text-xl sm:text-2xl">Diponegoro University (Universitas Diponegoro)</h3>
+                        <p class="text-xs text-neutral-400">Bachelor of Business Administration • Aug 2024 – Dec 2027 (Expected)</p>
+                        <div class="font-extrabold text-3xl sm:text-4xl pt-1">
+                            GPA <span class="text-tangerine">3.57</span> / 4.00
+                        </div>
+                        <p class="text-xs text-neutral-400 pt-2 leading-relaxed">
+                            Relevant Coursework: Financial Management • Strategic Management • Marketing Management • Business Information Systems • Business Development
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Capital Market & Future Vision Row -->
+                <div class="pt-10 border-t border-white/15 grid grid-cols-1 md:grid-cols-2 gap-8 text-xs sm:text-sm">
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-tangerine">Capital Market & Governance Interest</span>
+                        <h4 class="font-bold text-lg text-cream">Shareholder Meetings Attended</h4>
+                        <ul class="space-y-1.5 text-neutral-300">
+                            <li>• <strong>PT GoTo Gojek Tokopedia Tbk</strong> — EGMS (June & August 2024)</li>
+                            <li>• <strong>PT Harum Energy Tbk</strong> — EGMS via EASY.KSEI (October 2022)</li>
+                            <li>• <strong>PT Vale Indonesia Tbk</strong> — GMS (June 2022)</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-tangerine">Always In Progress — Career Direction</span>
+                        <h4 class="font-bold text-lg text-cream">Immediate & Long-Term Aspirations</h4>
+                        <p class="text-neutral-300 leading-relaxed">
+                            Currently seeking professional internships in digital marketing, content production, or business strategy—with long-term interests in Business Development, Corporate Strategy, Investment, and <strong>Bank Indonesia (PCPM program)</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Light Tools I Use* Grid (Matches Reference Video) -->
+        <section class="bg-cream text-obsidian py-20 sm:py-24 px-6 sm:px-10 lg:px-14">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="font-bold text-3xl sm:text-5xl tracking-tight mb-10">
+                    tools I use<span class="text-plum">*</span>
+                </h2>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                    <div class="tool-tile p-4 rounded-xl bg-white border border-black/15 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-lg bg-[#001E36] text-[#31A8FF] font-extrabold text-xs flex items-center justify-center">Ps</span>
+                        <span class="font-semibold text-xs sm:text-sm">Adobe Photoshop</span>
+                    </div>
+                    <div class="tool-tile p-4 rounded-xl bg-white border border-black/15 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-lg bg-[#00005B] text-[#9999FF] font-extrabold text-xs flex items-center justify-center">Pr</span>
+                        <span class="font-semibold text-xs sm:text-sm">Premiere Pro</span>
+                    </div>
+                    <div class="tool-tile p-4 rounded-xl bg-white border border-black/15 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-lg bg-[#00C4CC] text-white font-extrabold text-xs flex items-center justify-center">Ca</span>
+                        <span class="font-semibold text-xs sm:text-sm">Canva</span>
+                    </div>
+                    <div class="tool-tile p-4 rounded-xl bg-white border border-black/15 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-lg bg-obsidian text-white font-extrabold text-xs flex items-center justify-center">CC</span>
+                        <span class="font-semibold text-xs sm:text-sm">CapCut</span>
+                    </div>
+                    <div class="tool-tile p-4 rounded-xl bg-white border border-black/15 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-lg bg-[#107C41] text-white font-extrabold text-xs flex items-center justify-center">X</span>
+                        <span class="font-semibold text-xs sm:text-sm">Excel (Interm.)</span>
+                    </div>
+                    <div class="tool-tile p-4 rounded-xl bg-white border border-black/15 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-lg bg-[#C43E1C] text-white font-extrabold text-xs flex items-center justify-center">P</span>
+                        <span class="font-semibold text-xs sm:text-sm">PowerPoint</span>
+                    </div>
+                    <div class="tool-tile p-4 rounded-xl bg-white border border-black/15 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-lg bg-[#185ABD] text-white font-extrabold text-xs flex items-center justify-center">W</span>
+                        <span class="font-semibold text-xs sm:text-sm">Microsoft Word</span>
+                    </div>
+                    <div class="tool-tile p-4 rounded-xl bg-white border border-black/15 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-lg bg-[#F2C811] text-obsidian font-extrabold text-xs flex items-center justify-center">BI</span>
+                        <span class="font-semibold text-xs sm:text-sm">Power BI</span>
+                    </div>
+                </div>
+
+                <!-- Core Competencies Pills -->
+                <div class="mt-8 flex flex-wrap gap-2 text-xs text-neutral-700">
+                    <span class="px-3 py-1.5 rounded-full bg-black/5 font-semibold">Social Media Management</span>
+                    <span class="px-3 py-1.5 rounded-full bg-black/5 font-semibold">Content Planning</span>
+                    <span class="px-3 py-1.5 rounded-full bg-black/5 font-semibold">Visual Communication</span>
+                    <span class="px-3 py-1.5 rounded-full bg-black/5 font-semibold">Marketing Communication</span>
+                    <span class="px-3 py-1.5 rounded-full bg-black/5 font-semibold">Public Relations</span>
+                    <span class="px-3 py-1.5 rounded-full bg-black/5 font-semibold">Video Editing</span>
+                    <span class="px-3 py-1.5 rounded-full bg-black/5 font-semibold">Project Coordination</span>
+                    <span class="px-3 py-1.5 rounded-full bg-black/5 font-semibold">Creative Collaboration</span>
+                </div>
+
+                <div class="mt-10">
+                    <button onclick="downloadCVSummary()" class="px-5 py-3 rounded-md bg-obsidian text-cream text-xs font-bold hover:bg-plum transition-colors cursor-pointer">
+                        Download CV ↓
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =====================================================================
+         VIEW 3: EXPERIENCE SLIDE (ALL 5 ORGANIZATIONAL ROLES + PROOF PHOTO)
+    ====================================================================== -->
+    <div id="view-experience" class="page-view">
+        <section class="bg-cream text-obsidian py-20 sm:py-28 px-6 sm:px-10 lg:px-14">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                    <div>
+                        <h1 class="font-bold text-4xl sm:text-6xl tracking-tight">
+                            experience<span class="text-plum">*</span> <span class="font-normal text-neutral-400">(05)</span>
+                        </h1>
+                        <p class="text-xs sm:text-sm text-neutral-600 mt-2">
+                            Complete organizational leadership, marketing communication, and event management record at Diponegoro University.
+                        </p>
+                    </div>
+                    <div class="w-full md:w-72 rounded-xl overflow-hidden border border-black/15 shadow-sm">
+                        <img src="assets/Organizational Moment.jpg" onerror="this.src='https://placehold.co/600x340/111111/F37021?text=BEM+FISIP+UNDIP'" alt="Organizational Moment" class="w-full h-32 object-cover">
+                    </div>
+                </div>
+
+                <div class="divide-y divide-black/15 border-t border-b border-black/15">
+                    <!-- 01 -->
+                    <div class="py-9 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                        <div class="md:col-span-3 text-xs font-medium text-neutral-500">Feb 2026 – Present</div>
+                        <div class="md:col-span-6 space-y-2">
+                            <h2 class="font-bold text-2xl">Vice Head of Creative Economy Division</h2>
+                            <p class="text-xs font-bold text-plum">BEM FISIP UNDIP</p>
+                            <ul class="text-xs sm:text-sm text-neutral-700 space-y-1 pt-1">
+                                <li>• Supervised 10 strategic programs aligned with the division's annual grand design.</li>
+                                <li>• Supported an entrepreneurial ecosystem involving 52 student business owners.</li>
+                                <li>• Established partnerships with 6 external stakeholders (corporate, investor groups, business networks).</li>
+                                <li>• Contributed to Best Creative Economy Division across Diponegoro University in 2026.</li>
+                            </ul>
+                        </div>
+                        <div class="md:col-span-3 md:text-right">
+                            <div class="font-extrabold text-4xl sm:text-5xl text-plum">IDR 68M</div>
+                            <p class="text-[11px] text-neutral-500 mt-1">business unit revenue (orange training apparel)</p>
+                        </div>
+                    </div>
+
+                    <!-- 02 -->
+                    <div class="py-9 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                        <div class="md:col-span-3 text-xs font-medium text-neutral-500">Jul 2025 – Nov 2025</div>
+                        <div class="md:col-span-6 space-y-2">
+                            <h2 class="font-bold text-2xl">Coordinator of Public Relations — FISIP Shark Tank 2025</h2>
+                            <p class="text-xs font-bold text-plum">BEM FISIP UNDIP</p>
+                            <ul class="text-xs sm:text-sm text-neutral-700 space-y-1 pt-1">
+                                <li>• Secured 15 media partnerships across Diponegoro University and universities in Semarang.</li>
+                                <li>• Brought in 2 investor groups with a combined investment pool of IDR 300 million.</li>
+                                <li>• Recruited 5 student entrepreneurial teams and managed external stakeholder communication.</li>
+                            </ul>
+                        </div>
+                        <div class="md:col-span-3 md:text-right">
+                            <div class="font-extrabold text-4xl sm:text-5xl text-plum">IDR 300M</div>
+                            <p class="text-[11px] text-neutral-500 mt-1">combined investor pool • 15 media partners</p>
+                        </div>
+                    </div>
+
+                    <!-- 03 -->
+                    <div class="py-9 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                        <div class="md:col-span-3 text-xs font-medium text-neutral-500">Mar 2025 – Dec 2025</div>
+                        <div class="md:col-span-6 space-y-2">
+                            <h2 class="font-bold text-2xl">Project Officer — Forum Lingkar Ekotif (FLE) 2025</h2>
+                            <p class="text-xs font-bold text-plum">BEM FISIP UNDIP</p>
+                            <ul class="text-xs sm:text-sm text-neutral-700 space-y-1 pt-1">
+                                <li>• Led a 12-member cross-functional team across 4 divisions.</li>
+                                <li>• Planned and executed 3 major event series according to established project timelines.</li>
+                            </ul>
+                        </div>
+                        <div class="md:col-span-3 md:text-right">
+                            <div class="font-extrabold text-4xl sm:text-5xl text-plum">12 Team</div>
+                            <p class="text-[11px] text-neutral-500 mt-1">4 divisions • 3 major event series</p>
+                        </div>
+                    </div>
+
+                    <!-- 04 -->
+                    <div class="py-9 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                        <div class="md:col-span-3 text-xs font-medium text-neutral-500">Feb 2025 – Jan 2026</div>
+                        <div class="md:col-span-6 space-y-2">
+                            <h2 class="font-bold text-2xl">Staff — Marketing & Communication</h2>
+                            <p class="text-xs font-bold text-plum">BEM FISIP UNDIP</p>
+                            <ul class="text-xs sm:text-sm text-neutral-700 space-y-1 pt-1">
+                                <li>• Supported marketing communication, promotional initiatives, and audience engagement across division programs.</li>
+                                <li>• Achieved a performance evaluation score of 3.8/4.0 among 23 staff members.</li>
+                            </ul>
+                        </div>
+                        <div class="md:col-span-3 md:text-right">
+                            <div class="font-extrabold text-4xl sm:text-5xl text-plum">3.8/4.0</div>
+                            <p class="text-[11px] text-neutral-500 mt-1">evaluation score among 23 staff</p>
+                        </div>
+                    </div>
+
+                    <!-- 05 -->
+                    <div class="py-9 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                        <div class="md:col-span-3 text-xs font-medium text-neutral-500">Sep 2024 – Dec 2024</div>
+                        <div class="md:col-span-6 space-y-2">
+                            <h2 class="font-bold text-2xl">Intern & Master of Ceremonies (Gamation)</h2>
+                            <p class="text-xs font-bold text-plum">HMPS Administrasi Bisnis UNDIP — Dept. of Interests & Talents</p>
+                            <ul class="text-xs sm:text-sm text-neutral-700 space-y-1 pt-1">
+                                <li>• Contributed to departmental programs, supported event operations, and hosted Gamation by managing event flow and audience engagement.</li>
+                            </ul>
+                        </div>
+                        <div class="md:col-span-3 md:text-right">
+                            <div class="font-extrabold text-3xl sm:text-4xl text-plum">MC & Intern</div>
+                            <p class="text-[11px] text-neutral-500 mt-1">live stage & audience engagement</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =====================================================================
+         VIEW 4: PROJECTS SLIDE (FULL STAGGERED CREATIVE GALLERY)
+    ====================================================================== -->
+    <div id="view-projects" class="page-view">
+        <section class="bg-cream text-obsidian py-20 sm:py-28 px-6 sm:px-10 lg:px-14">
+            <div class="max-w-7xl mx-auto">
+                <h1 class="font-bold text-4xl sm:text-6xl tracking-tight">
+                    selected projects <span class="font-normal text-neutral-400">(08)</span>
+                </h1>
+
+                <!-- Filter Pills (Matches Reference Video) -->
+                <div class="mt-6 mb-12 flex flex-wrap gap-2">
+                    <button onclick="filterGalleryCards('all', this)" class="gal-filter-btn px-4 py-1.5 rounded-full bg-obsidian text-cream text-xs font-bold cursor-pointer">All</button>
+                    <button onclick="filterGalleryCards('social', this)" class="gal-filter-btn px-4 py-1.5 rounded-full bg-white border border-black/15 text-obsidian hover:border-obsidian text-xs font-semibold cursor-pointer">Social Media & Digital Marketing</button>
+                    <button onclick="filterGalleryCards('video', this)" class="gal-filter-btn px-4 py-1.5 rounded-full bg-white border border-black/15 text-obsidian hover:border-obsidian text-xs font-semibold cursor-pointer">Video Editing & Motion</button>
+                    <button onclick="filterGalleryCards('design', this)" class="gal-filter-btn px-4 py-1.5 rounded-full bg-white border border-black/15 text-obsidian hover:border-obsidian text-xs font-semibold cursor-pointer">Graphic Design</button>
+                    <button onclick="filterGalleryCards('photo', this)" class="gal-filter-btn px-4 py-1.5 rounded-full bg-white border border-black/15 text-obsidian hover:border-obsidian text-xs font-semibold cursor-pointer">Photography</button>
+                </div>
+
+                <!-- 3-Column Editorial Staggered Gallery (Matches Reference Video) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+                    
+                    <!-- 1 -->
+                    <div data-cat="social" onclick="openProjectLightbox('Creative Economy & Division Campaign System', 'Social Media & Digital Marketing • 2026', 'image', 'assets/Creative Economy & Division Campaign System.png', 'Designed cohesive campaign visuals, Instagram feed layouts, and promotional carousels for BEM FISIP UNDIP Creative Economy Division—supporting 10 strategic programs.')"
+                         class="gal-card cursor-pointer group">
+                        <div class="rounded-2xl overflow-hidden bg-neutral-900 border border-black/10 shadow-sm relative">
+                            <img src="assets/Creative Economy & Division Campaign System.png" onerror="this.src='https://placehold.co/700x520/111111/F37021?text=Creative+Economy+System'" alt="Ekotif Campaign" class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-white/95 text-obsidian text-[10px] font-bold shadow">Social Media System</span>
+                        </div>
+                        <h3 class="mt-3 font-bold text-base group-hover:text-plum transition-colors">[ Ekotif Campaign System ]</h3>
+                        <p class="text-xs text-neutral-500">Social Media & Digital Marketing • 2026</p>
+                    </div>
+
+                    <!-- 2 -->
+                    <div data-cat="video" onclick="openProjectLightbox('Event Recap & Vertical Reels', 'Video Editing & Motion • Premiere Pro & CapCut', 'video', 'assets/Event Recap and Vertical Reels.mov', 'Dynamic event recap and vertical reel montage edited with beat-synced transitions, kinetic captions, and storytelling pacing.')"
+                         class="gal-card cursor-pointer group lg:mt-10">
+                        <div class="rounded-2xl overflow-hidden bg-black border border-black/10 shadow-sm relative">
+                            <video src="assets/Event Recap and Vertical Reels.mov" poster="assets/Organizational Moment.jpg" muted loop playsinline autoplay class="w-full h-auto"></video>
+                            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-tangerine text-obsidian text-[10px] font-bold shadow">▶ Play Event Recap</span>
+                        </div>
+                        <h3 class="mt-3 font-bold text-base group-hover:text-plum transition-colors">[ Event Recap & Vertical Reels ]</h3>
+                        <p class="text-xs text-neutral-500">Video Editing & Motion • 2026</p>
+                    </div>
+
+                    <!-- 3 -->
+                    <div data-cat="social" onclick="openProjectLightbox('FISIP Shark Tank PR & Media Kit', 'Public Relations & External Outreach • IDR 300M Investor Pool', 'image', 'assets/Shark tank PR & Media kit.jpeg', 'Promotional poster, registration timeline, and external PR kit for FISIP Shark Tank Batch 2—securing 15 university media partnerships and 2 investor groups with IDR 300M combined pool.')"
+                         class="gal-card cursor-pointer group">
+                        <div class="rounded-2xl overflow-hidden bg-neutral-900 border border-black/10 shadow-sm relative">
+                            <img src="assets/Shark tank PR & Media kit.jpeg" onerror="this.src='https://placehold.co/600x800/111111/F37021?text=Shark+Tank+PR+Kit'" alt="Shark Tank" class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-white/95 text-obsidian text-[10px] font-bold shadow">PR & Campaign</span>
+                        </div>
+                        <h3 class="mt-3 font-bold text-base group-hover:text-plum transition-colors">[ FISIP Shark Tank PR & Media Kit ]</h3>
+                        <p class="text-xs text-neutral-500">Public Relations & Campaign • 2025</p>
+                    </div>
+
+                    <!-- 4 -->
+                    <div data-cat="design" onclick="openProjectLightbox('Key Visuals, Posters & Deck Systems', 'Graphic Design & Visual Communication', 'image', 'assets/Key Visuals, Posters and Deck Systems.png', 'Comprehensive key visual explorations, event posters, and pitch deck templates developed across 2025–2026 Creative Economy programs.')"
+                         class="gal-card cursor-pointer group">
+                        <div class="rounded-2xl overflow-hidden bg-neutral-900 border border-black/10 shadow-sm relative">
+                            <img src="assets/Key Visuals, Posters and Deck Systems.png" onerror="this.src='https://placehold.co/700x520/111111/F37021?text=Key+Visuals+and+Decks'" alt="Key Visuals" class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-white/95 text-obsidian text-[10px] font-bold shadow">Visual Identity & Decks</span>
+                        </div>
+                        <h3 class="mt-3 font-bold text-base group-hover:text-plum transition-colors">[ Key Visuals & Deck Systems ]</h3>
+                        <p class="text-xs text-neutral-500">Graphic Design • 2025–2026</p>
+                    </div>
+
+                    <!-- 5 -->
+                    <div data-cat="photo" onclick="openProjectLightbox('Portrait & Apparel Product Photography', 'Photography & Lookbook Direction', 'image', 'assets/Potrait and Product Shots.jpeg', 'Editorial portrait and apparel lookbook photography captured with natural directional lighting to showcase garment texture and brand personality.')"
+                         class="gal-card cursor-pointer group lg:mt-10">
+                        <div class="rounded-2xl overflow-hidden bg-neutral-900 border border-black/10 shadow-sm relative">
+                            <img src="assets/Potrait and Product Shots.jpeg" onerror="this.src='https://placehold.co/600x750/111111/F37021?text=Portrait+and+Product'" alt="Portrait and Product" class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-white/95 text-obsidian text-[10px] font-bold shadow">Lookbook Photography</span>
+                        </div>
+                        <h3 class="mt-3 font-bold text-base group-hover:text-plum transition-colors">[ Portrait & Product Shots ]</h3>
+                        <p class="text-xs text-neutral-500">Photography • 2026</p>
+                    </div>
+
+                    <!-- 6 -->
+                    <div data-cat="design" onclick="openProjectLightbox('Social Graphics & Multi-Account Feeds', 'Social Media Management & Visual Identity', 'image', 'assets/Social Grapics & Branding Cards.jpg', 'Coordinated Instagram grid aesthetics and brand storytelling across @tigre.clo, @ekotifbemfisip, @fisipreneur_, and @fisipbuzinvestment.')"
+                         class="gal-card cursor-pointer group">
+                        <div class="rounded-2xl overflow-hidden bg-neutral-900 border border-black/10 shadow-sm relative">
+                            <img src="assets/Social Grapics & Branding Cards.jpg" onerror="this.src='https://placehold.co/700x450/111111/F37021?text=Social+Graphics'" alt="Social Graphics" class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-white/95 text-obsidian text-[10px] font-bold shadow">Social Feeds</span>
+                        </div>
+                        <h3 class="mt-3 font-bold text-base group-hover:text-plum transition-colors">[ Social Graphics & Branding Cards ]</h3>
+                        <p class="text-xs text-neutral-500">Graphic Design & Social • 2025–2026</p>
+                    </div>
+
+                    <!-- 7 -->
+                    <div data-cat="video" onclick="openProjectLightbox('Promo & Product Showcase Video', 'Commercial Video Production & Editing', 'video', 'assets/Promo and Product Video (3).mp4', 'Promotional teaser and product video cut highlighting apparel launches and commercial storytelling.')"
+                         class="gal-card cursor-pointer group">
+                        <div class="rounded-2xl overflow-hidden bg-black border border-black/10 shadow-sm relative">
+                            <video src="assets/Promo and Product Video (3).mp4" poster="assets/Potrait and Product Shots.jpeg" muted loop playsinline autoplay class="w-full h-auto"></video>
+                            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-tangerine text-obsidian text-[10px] font-bold shadow">▶ Play Promo Video</span>
+                        </div>
+                        <h3 class="mt-3 font-bold text-base group-hover:text-plum transition-colors">[ Promo & Product Video ]</h3>
+                        <p class="text-xs text-neutral-500">Video Editing & Motion • 2026</p>
+                    </div>
+
+                    <!-- 8 -->
+                    <div data-cat="photo" onclick="openProjectLightbox('Event & Lifestyle Documentation', 'Visual Documentation & Candid Storytelling', 'image', 'assets/Event and Lifestyle Photography.jpg', 'Candid event, lifestyle, and organizational documentation capturing authentic collaboration and stage moments.')"
+                         class="gal-card cursor-pointer group lg:mt-10">
+                        <div class="rounded-2xl overflow-hidden bg-neutral-900 border border-black/10 shadow-sm relative">
+                            <img src="assets/Event and Lifestyle Photography.jpg" onerror="this.src='https://placehold.co/700x520/111111/F37021?text=Event+Photography'" alt="Event Photography" class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-white/95 text-obsidian text-[10px] font-bold shadow">Event Documentation</span>
+                        </div>
+                        <h3 class="mt-3 font-bold text-base group-hover:text-plum transition-colors">[ Event & Lifestyle Photography ]</h3>
+                        <p class="text-xs text-neutral-500">Photography • 2025–2026</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =====================================================================
+         GLOBAL FOOTER / CONTACT VIEW (ALWAYS VISIBLE AT BOTTOM OR VIA CONTACT TAB)
+    ====================================================================== -->
+    <footer id="contact-section" class="bg-obsidian text-cream pt-24 sm:pt-32 px-6 sm:px-10 lg:px-14 overflow-hidden border-t border-white/10">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight">
+                let's make it <span class="font-serif italic text-tangerine font-semibold">meaningful<span class="text-cream not-italic">*</span></span>
+            </h2>
+
+            <!-- Interactive Hover Contact Rows (Matches Reference Video) -->
+            <div class="mt-14 divide-y divide-white/15 border-t border-b border-white/15">
+                
+                <a href="mailto:mubaroqfaqih@gmail.com" class="py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+                    <span class="font-semibold text-2xl sm:text-4xl text-cream group-hover:text-tangerine group-hover:translate-x-2 transition-all duration-300">
+                        Email
+                    </span>
+                    <span class="text-xs sm:text-sm text-neutral-400 group-hover:text-white transition-colors">
+                        mubaroqfaqih@gmail.com ↗
+                    </span>
+                </a>
+
+                <a href="https://linkedin.com/in/faqihal" target="_blank" rel="noopener noreferrer" class="py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+                    <span class="font-semibold text-2xl sm:text-4xl text-cream group-hover:text-tangerine group-hover:translate-x-2 transition-all duration-300">
+                        LinkedIn
+                    </span>
+                    <span class="text-xs sm:text-sm text-neutral-400 group-hover:text-white transition-colors">
+                        linkedin.com/in/faqihal ↗
+                    </span>
+                </a>
+
+                <div class="py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+                    <span class="font-semibold text-2xl sm:text-4xl text-cream group-hover:text-tangerine transition-colors">
+                        Location & Resume
+                    </span>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span class="text-xs sm:text-sm text-neutral-400">Semarang, Indonesia</span>
+                        <button onclick="downloadCVSummary()" class="px-4 py-2 rounded-md bg-tangerine text-obsidian font-bold text-xs hover:bg-white transition-colors cursor-pointer">
+                            Download CV Summary
+                        </button>
+                        <button onclick="copyEmail()" id="copy-email-btn" class="px-4 py-2 rounded-md border border-white/25 text-cream font-semibold text-xs hover:border-tangerine hover:text-tangerine transition-colors cursor-pointer">
+                            Copy Email
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-neutral-500">
+                <span>Faqih Al Mubarok</span>
+                <span>© 2026 Faqih Al Mubarok</span>
+                <span>Business Strategy. Creative Design.</span>
+            </div>
+        </div>
+
+        <div class="mt-8 select-none pointer-events-none text-center overflow-hidden">
+            <p class="font-extrabold text-[11vw] leading-[0.82] tracking-tighter uppercase text-white/[0.06] whitespace-nowrap">
+                FAQIH AL MUBAROK
+            </p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         LIGHTBOX POP-UP FOR INSPECTING IMAGES & PLAYING VIDEOS
+    ====================================================================== -->
+    <div id="project-lightbox" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity">
+        <div class="bg-charcoal border border-white/15 rounded-2xl max-w-4xl w-full p-5 sm:p-7 relative max-h-[92vh] overflow-y-auto shadow-2xl">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 text-white hover:bg-tangerine hover:text-obsidian flex items-center justify-center transition-colors cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <span id="lb-subtitle" class="text-xs font-bold uppercase tracking-wider text-tangerine">CATEGORY</span>
+            <h3 id="lb-title" class="font-bold text-xl sm:text-2xl text-cream mt-1">Project Title</h3>
+            <p id="lb-desc" class="text-xs sm:text-sm text-neutral-300 mt-2 leading-relaxed"></p>
+
+            <div id="lb-media-container" class="mt-5 rounded-xl overflow-hidden bg-black border border-white/10 flex items-center justify-center">
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="slot-file-input" accept="image/*" class="hidden">
+
+    <div id="toast-msg" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 bg-tangerine text-obsidian font-bold text-xs px-4 py-3 rounded-lg shadow-lg">
+        Copied to clipboard
+    </div>
+
+    <!-- =====================================================================
+         INTERACTIVE JAVASCRIPT (VIEW SWITCHER, METRIC COUNTERS, SPLIT SLIDER)
     ====================================================================== -->
     <script>
-        // Enable Studio Edit Mode only when ?edit=true is present in the URL
-        (function enableEditModeIfAuthorized() {
-            const params = new URLSearchParams(window.location.search);
-            if (params.get('edit') === 'true') {
-                document.body.classList.add('studio-edit-mode');
-            }
-        })();
+        if (new URLSearchParams(window.location.search).get('edit') === 'true') {
+            document.body.classList.add('studio-edit-mode');
+        }
 
-        // Initialize Lucide Icons
         lucide.createIcons();
 
-        // 1. Dynamic Hero Role Cycler
-        const roles = [
-            "CREATIVE THINKER",
-            "CONTENT EXPLORER",
-            "VIDEO EDITOR",
-            "VISUAL STORYTELLER",
-            "BUSINESS ENTHUSIAST"
-        ];
-        let roleIndex = 0;
-        const roleEl = document.getElementById('dynamic-role');
-        setInterval(() => {
-            roleIndex = (roleIndex + 1) % roles.length;
-            roleEl.style.opacity = '0';
-            setTimeout(() => {
-                roleEl.textContent = roles[roleIndex];
-                roleEl.style.opacity = '1';
-            }, 180);
-        }, 2400);
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
 
-        // 2. Mobile Navigation Toggle
-        const mobileToggle = document.getElementById('mobile-toggle');
-        const mobileNav = document.getElementById('mobile-nav');
-        mobileToggle.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
-        mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.add('hidden')));
+        // 1. MULTI-PAGE SLIDE / VIEW SWITCHER
+        function switchPageView(viewName) {
+            mobileMenu.classList.add('hidden');
 
-        // 3. Creative Works Category Filter
-        function filterWorks(category, btnEl) {
-            if (btnEl) {
-                document.querySelectorAll('.work-filter-btn').forEach(btn => {
-                    btn.classList.remove('bg-acid', 'text-ink');
-                    btn.classList.add('bg-white/10', 'text-white');
-                });
-                btnEl.classList.remove('bg-white/10', 'text-white');
-                btnEl.classList.add('bg-acid', 'text-ink');
+            // Update active nav indicator
+            document.querySelectorAll('.nav-link-item').forEach(btn => {
+                btn.classList.toggle('active-nav', btn.dataset.nav === viewName);
+            });
+
+            if (viewName === 'contact') {
+                document.getElementById('contact-section').scrollIntoView({ behavior: 'smooth' });
+                return;
             }
 
-            document.querySelectorAll('.work-item').forEach(item => {
-                if (category === 'all' || item.dataset.category === category) {
-                    item.style.display = '';
-                } else {
-                    item.style.display = 'none';
+            // Hide all views and reveal target slide smoothly
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.classList.remove('is-active');
+            });
+
+            const targetView = document.getElementById(`view-${viewName}`);
+            if (targetView) {
+                targetView.classList.add('is-active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (viewName === 'home') animateMetricCounters();
+            }
+        }
+
+        // 2. ANIMATED METRIC COUNTERS (68M, 300M, 12 TEAM)
+        function animateMetricCounters() {
+            document.querySelectorAll('.metric-counter').forEach(el => {
+                const target = parseInt(el.dataset.target, 10);
+                const duration = 900;
+                const startTime = performance.now();
+
+                function step(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    el.textContent = Math.round(eased * target);
+                    if (progress < 1) requestAnimationFrame(step);
                 }
+                requestAnimationFrame(step);
             });
         }
 
-        // 4. Case Study Data & Modal Controller
-        const caseStudies = {
-            social1: {
-                tag: "A // Social Media & Digital Marketing",
-                title: "Creative Economy & Division Campaign System",
-                concept: "Positioning BEM FISIP UNDIP's Creative Economy Division as an accessible, energetic hub for student entrepreneurship and commercial initiatives.",
-                audience: "Undergraduate students across FISIP UNDIP, student founders (52 business owners), and campus media networks.",
-                direction: "Bold editorial typography, structured carousel storytelling, clear visual hierarchy, and consistent campaign color coding.",
-                contribution: "Supported marketing communication, promotional campaigns, and division-wide content dissemination—achieving a 3.8/4.0 staff evaluation score and later supervising 10 strategic programs as Vice Head."
-            },
-            social2: {
-                tag: "A // Public Relations & Brand Communication",
-                title: "FISIP Shark Tank 2025 Outreach & Visibility",
-                concept: "Bridging student entrepreneurial teams with external investors and university-wide media partners through credible, high-energy brand communication.",
-                audience: "Student startup founders, angel/investor groups, and Semarang university media partners.",
-                direction: "Pitch-ready communication kits, partnership decks, and coordinated multi-campus promotional releases.",
-                contribution: "Served as Coordinator of Public Relations—securing 15 media partnerships, 2 investor groups (IDR 300M combined pool), and 5 competing entrepreneurial teams."
-            },
-            design1: {
-                tag: "C // Graphic Design & Visual Communication",
-                title: "Event Key Visuals, Posters & Presentation Systems",
-                concept: "Translating organizational programs and commercial launches into high-clarity visual layouts that capture immediate attention.",
-                audience: "Event participants, external stakeholders, and digital social audiences.",
-                direction: "High-contrast typographic posters, modular social graphics, and clean strategic presentation decks.",
-                contribution: "Designed and refined visual assets using Adobe Photoshop, Canva, and PowerPoint to support event promotion and stakeholder pitches."
+        // Trigger counter animation when scrolled into view
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateMetricCounters();
+                    counterObserver.disconnect();
+                }
+            });
+        }, { threshold: 0.25 });
+        const firstCounter = document.querySelector('.metric-counter');
+        if (firstCounter) counterObserver.observe(firstCounter);
+
+        // 3. INTERACTIVE SPLIT-SCREEN HERO SLIDER LOGIC
+        const stage = document.getElementById('hero-split-stage');
+        const strategyClip = document.getElementById('hero-strategy-clip');
+        const dividerLine = document.getElementById('split-divider-line');
+        const rangeControl = document.getElementById('hero-range-control');
+        let isDraggingSplit = false;
+
+        function updateSplitPosition(percent) {
+            const clamped = Math.max(4, Math.min(96, percent));
+            const rightInset = 100 - clamped;
+            strategyClip.style.clipPath = `inset(0 ${rightInset}% 0 0)`;
+            dividerLine.style.left = `${clamped}%`;
+            rangeControl.value = Math.round(clamped);
+        }
+
+        function handlePointerMove(clientX) {
+            const rect = stage.getBoundingClientRect();
+            const percent = ((clientX - rect.left) / rect.width) * 100;
+            updateSplitPosition(percent);
+        }
+
+        dividerLine.addEventListener('mousedown', (e) => { isDraggingSplit = true; e.preventDefault(); });
+        window.addEventListener('mouseup', () => { isDraggingSplit = false; });
+        window.addEventListener('mousemove', (e) => { if (isDraggingSplit) handlePointerMove(e.clientX); });
+
+        dividerLine.addEventListener('touchstart', () => { isDraggingSplit = true; }, { passive: true });
+        window.addEventListener('touchend', () => { isDraggingSplit = false; });
+        window.addEventListener('touchmove', (e) => {
+            if (isDraggingSplit && e.touches[0]) handlePointerMove(e.touches[0].clientX);
+        }, { passive: true });
+
+        rangeControl.addEventListener('input', (e) => updateSplitPosition(Number(e.target.value)));
+
+        // 4. PROJECTS PAGE CATEGORY FILTER
+        function filterGalleryCards(category, btn) {
+            document.querySelectorAll('.gal-filter-btn').forEach(b => {
+                b.classList.remove('bg-obsidian', 'text-cream', 'font-bold');
+                b.classList.add('bg-white', 'text-obsidian', 'font-semibold');
+            });
+            btn.classList.remove('bg-white', 'text-obsidian', 'font-semibold');
+            btn.classList.add('bg-obsidian', 'text-cream', 'font-bold');
+
+            document.querySelectorAll('.gal-card').forEach(card => {
+                card.style.display = (category === 'all' || card.dataset.cat === category) ? '' : 'none';
+            });
+        }
+
+        // 5. PROJECT LIGHTBOX POP-UP
+        function openProjectLightbox(title, subtitle, mediaType, mediaSrc, desc) {
+            document.getElementById('lb-title').textContent = title;
+            document.getElementById('lb-subtitle').textContent = subtitle;
+            document.getElementById('lb-desc').textContent = desc;
+
+            const container = document.getElementById('lb-media-container');
+            container.innerHTML = '';
+
+            if (mediaType === 'video') {
+                const video = document.createElement('video');
+                video.src = mediaSrc;
+                video.controls = true;
+                video.autoplay = true;
+                video.playsInline = true;
+                video.className = 'w-full max-h-[70vh] object-contain';
+                container.appendChild(video);
+            } else {
+                const img = document.createElement('img');
+                img.src = mediaSrc;
+                img.alt = title;
+                img.className = 'w-full max-h-[72vh] object-contain';
+                container.appendChild(img);
             }
-        };
 
-        function openCaseStudy(id) {
-            const data = caseStudies[id];
-            if (!data) return;
-            document.getElementById('cs-tag').textContent = data.tag;
-            document.getElementById('cs-title').textContent = data.title;
-            document.getElementById('cs-concept').textContent = data.concept;
-            document.getElementById('cs-audience').textContent = data.audience;
-            document.getElementById('cs-direction').textContent = data.direction;
-            document.getElementById('cs-contribution').textContent = data.contribution;
-            document.getElementById('case-study-modal').classList.remove('hidden');
+            document.getElementById('project-lightbox').classList.remove('hidden');
         }
 
-        function openVideoModal(title, desc, videoSrc) {
-            document.getElementById('vid-title').textContent = title;
-            document.getElementById('vid-desc').textContent = desc;
-            const player = document.getElementById('vid-player');
-            if (videoSrc) {
-                player.src = videoSrc;
-                player.load();
-            }
-            document.getElementById('video-modal').classList.remove('hidden');
-            player.play().catch(() => {});
+        function closeLightbox() {
+            const container = document.getElementById('lb-media-container');
+            const vid = container.querySelector('video');
+            if (vid) vid.pause();
+            container.innerHTML = '';
+            document.getElementById('project-lightbox').classList.add('hidden');
         }
 
-        function closeVideoModal() {
-            const player = document.getElementById('vid-player');
-            player.pause();
-            closeModal('video-modal');
-        }
+        document.getElementById('project-lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'project-lightbox') closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
 
-        function openMediaGuideModal() {
-            document.getElementById('media-guide-modal').classList.remove('hidden');
-        }
-
-        function closeModal(modalId) {
-            document.getElementById(modalId).classList.add('hidden');
-        }
-
-        // 5. Live Image Uploader for Editable Slots
-        let currentTargetSlotId = null;
-        let currentTargetLabel = '';
-        const fileInput = document.getElementById('live-image-uploader');
-
-        function triggerDirectUpload(slotId, label) {
-            currentTargetSlotId = slotId;
-            currentTargetLabel = label;
-            fileInput.click();
-        }
-
-        fileInput.addEventListener('change', (e) => {
+        // 6. LIVE SLOT UPLOAD (?edit=true)
+        let activeUploadImgId = null;
+        const slotInput = document.getElementById('slot-file-input');
+        function triggerSlotUpload(imgId) { activeUploadImgId = imgId; slotInput.click(); }
+        slotInput.addEventListener('change', (e) => {
             const file = e.target.files[0];
-            if (file && currentTargetSlotId) {
+            if (file && activeUploadImgId) {
                 const reader = new FileReader();
-                reader.onload = function(evt) {
-                    const targetImg = document.getElementById(currentTargetSlotId);
-                    if (targetImg) {
-                        targetImg.src = evt.target.result;
-                        showToast(`Updated ${currentTargetLabel}`);
-                    }
+                reader.onload = (ev) => {
+                    const el = document.getElementById(activeUploadImgId);
+                    if (el) el.src = ev.target.result;
+                    showToast('Photo preview updated');
                 };
                 reader.readAsDataURL(file);
             }
-            fileInput.value = '';
+            slotInput.value = '';
         });
 
-        // 6. Clipboard Copy & Downloadable CV Summary
-        function copyEmailAddress() {
-            const temp = document.createElement('textarea');
-            temp.value = 'mubaroqfaqih@gmail.com';
-            temp.style.position = 'fixed';
-            temp.style.opacity = '0';
-            document.body.appendChild(temp);
-            temp.select();
+        function openEditGuideModal() { showToast('Edit Mode active: click Replace on photos'); }
+
+        // 7. COPY EMAIL & DOWNLOAD SUMMARY
+        function copyEmail() {
+            const ta = document.createElement('textarea');
+            ta.value = 'mubaroqfaqih@gmail.com';
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
             try {
                 document.execCommand('copy');
-                document.getElementById('copy-label').textContent = 'Copied!';
+                document.getElementById('copy-email-btn').textContent = 'Copied!';
                 showToast('Copied mubaroqfaqih@gmail.com');
-                setTimeout(() => { document.getElementById('copy-label').textContent = 'Copy Email'; }, 2200);
+                setTimeout(() => { document.getElementById('copy-email-btn').textContent = 'Copy Email'; }, 2000);
             } catch (err) {
-                showToast('Email: mubaroqfaqih@gmail.com');
+                showToast('mubaroqfaqih@gmail.com');
             }
-            document.body.removeChild(temp);
+            document.body.removeChild(ta);
         }
 
-        function downloadPortfolioSummary() {
-            const summaryText = `FAQIH AL MUBAROK
+        function downloadCVSummary() {
+            const content = `FAQIH AL MUBAROK
 Location: Semarang, Indonesia
-Education: Bachelor of Business Administration, Diponegoro University (Expected Graduation: December 2027)
+Education: Bachelor of Business Administration, Diponegoro University (Expected Graduation: Dec 2027, GPA 3.57/4.00)
 Email: mubaroqfaqih@gmail.com | LinkedIn: linkedin.com/in/faqihal
 
-POSITIONING:
-"Business-minded, creatively driven, and always exploring."
+SUMMARY:
+Business-minded, creatively driven, and always exploring. Combining business strategy, organizational leadership, marketing communication, and visual content production.
 
-CREATIVE & PROFESSIONAL SKILLS:
+EXPERIENCE (BEM FISIP UNDIP):
+- Vice Head of Creative Economy Division (Feb 2026 – Present): Supervised 10 strategic programs, supported 52 student business owners, 6 external partnerships, ~IDR 68M apparel revenue, Best Creative Economy Division across UNDIP 2026.
+- Coordinator of Public Relations — FISIP Shark Tank (Jul 2025 – Nov 2025): 15 media partnerships, 2 investor groups (IDR 300M pool), 5 entrepreneurial teams.
+- Project Officer — Forum Lingkar Ekotif (Mar 2025 – Dec 2025): Led 12-member team across 4 divisions, 3 major event series.
+- Marketing & Communication Staff (Feb 2025 – Jan 2026): Evaluation score 3.8/4.0 among 23 staff members.
+- HMPS Administrasi Bisnis UNDIP (Sep – Dec 2024): Intern & MC for Gamation.
+
+SKILLS & TOOLS:
 - Video: Adobe Premiere Pro, CapCut
 - Design: Adobe Photoshop, Canva
-- Productivity: Microsoft PowerPoint, Microsoft Excel (Intermediate), Power BI
-- Core Capabilities: Social Media Management, Content Planning, Visual Communication, Marketing Communication, Public Relations, Video Editing, Project Coordination, Creative Collaboration
-
-SELECTED EXPERIENCE (BEM FISIP UNDIP):
-- Vice Head of Creative Economy Division (Feb 2026 – Present): Supervised 10 strategic programs, supported 52 student business owners, established 6 external partnerships, oversaw ~IDR 68M apparel revenue, Best Creative Economy Division UNDIP 2026.
-- Coordinator of Public Relations — FISIP Shark Tank (Jul 2025 – Nov 2025): Secured 15 media partnerships, 2 investor groups (IDR 300M pool), recruited 5 student entrepreneurial teams.
-- Project Officer — Forum Lingkar Ekotif (Mar 2025 – Dec 2025): Led 12-member team across 4 divisions, executed 3 major event series on schedule.
-- Marketing & Communication Staff (Feb 2025 – Jan 2026): Evaluation score 3.8/4.0 among 23 staff members.
+- Productivity: PowerPoint, Excel (Intermediate), Power BI
+- Core: Social Media Management, Content Planning, Visual Communication, Marketing Communication, Public Relations, Video Editing, Project Coordination.
 `;
-            const blob = new Blob([summaryText], { type: 'text/plain;charset=utf-8' });
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'Faqih_Al_Mubarok_Profile_Summary.txt';
+            a.download = 'Faqih_Al_Mubarok_Portfolio_Summary.txt';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast('Downloaded Profile Summary');
+            showToast('Downloaded CV Summary');
         }
 
         function showToast(msg) {
-            const toast = document.getElementById('studio-toast');
-            document.getElementById('studio-toast-text').textContent = msg;
-            toast.classList.remove('translate-y-24', 'opacity-0');
-            setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 2600);
+            const toast = document.getElementById('toast-msg');
+            toast.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2500);
         }
-
-        // 7. Scroll Reveal Animation
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.08 });
-        document.querySelectorAll('.reveal-up').forEach(el => revealObserver.observe(el));
-
-        // 8. Custom Interactive Cursor Pill on Media Slots (Desktop)
-        const cursorPill = document.getElementById('cursor-pill');
-        document.addEventListener('mousemove', (e) => {
-            cursorPill.style.left = e.clientX + 'px';
-            cursorPill.style.top = e.clientY + 'px';
-        });
-        document.querySelectorAll('.editable-slot').forEach(slot => {
-            slot.addEventListener('mouseenter', () => { cursorPill.style.opacity = '1'; });
-            slot.addEventListener('mouseleave', () => { cursorPill.style.opacity = '0'; });
-        });
     </script>
 </body>
 </html>
