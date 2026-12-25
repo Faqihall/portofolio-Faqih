@@ -209,7 +209,7 @@
                     <span id="dynamic-role" class="font-grotesk font-bold tracking-wide min-w-[165px] text-center">CREATIVE THINKER</span>
                 </div>
                 <div class="hidden md:block text-neutral-600">
-                    UNDIP BUSINESS ADMINISTRATION '27 — SEMARANG, ID
+                    UNDIP BUSINESS ADMIN '27 — SEMARANG, ID
                 </div>
             </div>
 
@@ -524,11 +524,16 @@
                     <article data-category="video" class="work-item md:col-span-5 bg-slatewire rounded-2xl border-2 border-white/20 overflow-hidden flex flex-col justify-between group reveal-up">
                         <div class="relative aspect-[4/5] w-full bg-black overflow-hidden editable-slot">
                             <!-- Editable Video/Thumbnail Slot -->
-                            <img id="slot-work-video-1"
-                                 src="assets/Event and Lifestyle Photography.jpg"
-                                 onerror="this.src='https://placehold.co/720x900/FF5500/FFFFFF?text=RECAP+EKOTIF+BEM+FISIP+2026'"
-                                 alt="Recap Ekotif BEM FISIP 2026"
-                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <video id="slot-work-video-1"
+                                   src="assets/Event Recap and Vertical Reels.mov"
+                                   poster="assets/Organizational Moment.jpg"
+                                   muted
+                                   loop
+                                   playsinline
+                                   onmouseover="this.play()"
+                                   onmouseout="this.pause()"
+                                   class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            </video>
 
                             <div class="absolute top-3.5 left-3.5">
                                 <span class="px-3 py-1 rounded-full bg-blaze text-white font-mono text-[11px] font-bold uppercase">
@@ -542,7 +547,7 @@
                             </button>
 
                             <!-- Playable Video Preview Trigger -->
-                            <button onclick="openVideoModal('Event Recap & Short-Form Reels', 'Edited in Adobe Premiere Pro & CapCut — dynamic pacing, beat-synced transitions, and promotional storytelling for campus programs.', 'slot-work-video-1')"
+                            <button onclick="openVideoModal('Event Recap & Vertical Reels', 'Edited in Adobe Premiere Pro & CapCut — dynamic pacing, beat-synced transitions, and promotional storytelling for EKOTIF BEM FISIP 2026.', 'assets/Event Recap and Vertical Reels.mov')"
                                     class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-acid text-ink flex items-center justify-center studio-border hard-shadow-sm hover:scale-110 transition-transform"
                                     aria-label="Preview Video Details">
                                 <i data-lucide="play" class="w-7 h-7 fill-ink ml-0.5"></i>
@@ -595,7 +600,8 @@
                     <article data-category="photo" class="work-item md:col-span-7 bg-slatewire rounded-2xl border-2 border-white/20 overflow-hidden flex flex-col justify-between group reveal-up">
                         <div class="relative aspect-[16/10] w-full bg-neutral-900 overflow-hidden editable-slot">
                             <img id="slot-work-photo-1"
-                                 src="https://placehold.co/1100x690/18181B/F4F2EC?text=D1.+EVENT+%26+LIFESTYLE+PHOTOGRAPHY%0A(Full-Frame+Visual+Documentation+Slot)"
+                                 src="assets/Event and Lifestyle Photography.jpeg"
+                                 onerror="this.onerror=null; this.src='assets/Event and Lifestyle Photography.jpg';"
                                  alt="Event and Lifestyle Photography Documentation"
                                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                             <div class="absolute top-3.5 left-3.5">
@@ -626,8 +632,8 @@
                     <article data-category="social" class="work-item md:col-span-3 bg-slatewire rounded-2xl border border-white/15 overflow-hidden group reveal-up">
                         <div class="relative aspect-square bg-neutral-900 editable-slot overflow-hidden">
                             <img id="slot-work-social-2"
-                                 src="assets/Shark tank PR & Media kit.jpg"
-                                 onerror="this.src='https://placehold.co/600x600/2563EB/CCFF00?text=assets%2FShark+tank+PR+%26+Media+kit.jpg'"
+                                 src="assets/Shark tank PR & Media kit.jpeg"
+                                 onerror="this.src='https://placehold.co/600x600/2563EB/CCFF00?text=assets%2FShark+tank+PR+%26+Media+kit.jpeg'"
                                  alt="FISIP Shark Tank PR and Brand Communication"
                                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
                             <button onclick="triggerDirectUpload('slot-work-social-2', 'Shark Tank PR Visual')"
@@ -648,14 +654,15 @@
                     <article data-category="video" class="work-item md:col-span-3 bg-slatewire rounded-2xl border border-white/15 overflow-hidden group reveal-up">
                         <div class="relative aspect-square bg-neutral-900 editable-slot overflow-hidden">
                             <img id="slot-work-video-2"
-                                 src="https://placehold.co/600x600/FF5500/0C0C0E?text=B2.+PROMO+%26%0APRODUCT+VIDEO"
+                                 src="assets/Organizational Moment.jpg"
+                                 onerror="this.src='https://placehold.co/600x600/FF5500/0C0C0E?text=B2.+PROMO+%26%0APRODUCT+VIDEO'"
                                  alt="Promotional and Product Video Editing"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <button onclick="triggerDirectUpload('slot-work-video-2', 'Promo Video Cover')"
                                     class="slot-edit-badge opacity-90 sm:opacity-0 transition-all absolute top-2 right-2 px-2 py-1 rounded bg-acid text-ink font-grotesk font-bold text-[10px] uppercase studio-border">
                                 + Edit
                             </button>
-                            <button onclick="openVideoModal('Apparel & Program Promo Cut', 'Promotional teaser and product showcase video produced for Creative Economy division launches.', 'slot-work-video-2')"
+                            <button onclick="openVideoModal('Apparel & Program Promo Cut', 'Promotional teaser and product showcase video produced for Creative Economy division launches.', 'assets/Event Recap and Vertical Reels.mov')"
                                     class="absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full bg-acid text-ink flex items-center justify-center studio-border">
                                 <i data-lucide="play" class="w-4 h-4 fill-ink ml-0.5"></i>
                             </button>
@@ -671,8 +678,8 @@
                     <article data-category="design" class="work-item md:col-span-3 bg-slatewire rounded-2xl border border-white/15 overflow-hidden group reveal-up">
                         <div class="relative aspect-square bg-neutral-900 editable-slot overflow-hidden">
                             <img id="slot-work-design-2"
-                                 src="assets/Social Grapics & Branding Cards.jpg"
-                                 onerror="this.src='https://placehold.co/600x600/1E1E24/CCFF00?text=assets%2FSocial+Grapics+%26+Branding+Cards.jpg'"
+                                 src="assets/Social Grapics & Branding Cards.jpeg"
+                                 onerror="this.onerror=null; this.src='assets/Social Grapics & Branding Cards.jpg';"
                                  alt="Social Media Graphics and Branding"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <button onclick="triggerDirectUpload('slot-work-design-2', 'Social Graphics Visual')"
@@ -691,8 +698,8 @@
                     <article data-category="photo" class="work-item md:col-span-3 bg-slatewire rounded-2xl border border-white/15 overflow-hidden group reveal-up">
                         <div class="relative aspect-square bg-neutral-900 editable-slot overflow-hidden">
                             <img id="slot-work-photo-2"
-                                 src="assets/Potrait and Product Shots.jpg"
-                                 onerror="this.src='https://placehold.co/600x600/F4F2EC/0C0C0E?text=assets%2FPotrait+and+Product+Shots.jpg'"
+                                 src="assets/Potrait and Product Shots.jpeg"
+                                 onerror="this.src='https://placehold.co/600x600/F4F2EC/0C0C0E?text=assets%2FPotrait+and+Product+Shots.jpeg'"
                                  alt="Portrait and Product Photography"
                                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
                             <button onclick="triggerDirectUpload('slot-work-photo-2', 'Portrait / Product Photo')"
@@ -1166,21 +1173,17 @@
     <!-- MODAL 2: VIDEO PREVIEW MODAL -->
     <div id="video-modal" class="hidden fixed inset-0 z-50 bg-ink/85 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-slatewire text-paper max-w-xl w-full rounded-2xl border-2 border-acid p-6 relative">
-            <button onclick="closeModal('video-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-acid text-ink flex items-center justify-center font-bold hover:bg-blaze hover:text-white">
+            <button onclick="closeVideoModal()" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-acid text-ink flex items-center justify-center font-bold hover:bg-blaze hover:text-white">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
             <span class="font-mono text-xs text-blaze font-bold uppercase">VIDEO & MOTION PREVIEW</span>
             <h3 id="vid-title" class="font-display font-bold text-2xl mt-1">Video Title</h3>
             <div class="mt-4 rounded-xl overflow-hidden border border-white/20 aspect-video bg-black relative flex items-center justify-center">
-                <img id="vid-poster" src="" alt="Video Preview Frame" class="w-full h-full object-cover opacity-70">
-                <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 bg-black/40">
-                    <span class="px-3 py-1 rounded-full bg-acid text-ink font-mono text-xs font-bold uppercase mb-2">
-                        READY FOR YOUR .MP4 / YOUTUBE / REELS EMBED
-                    </span>
-                    <p class="text-xs text-white max-w-sm">
-                        Replace this frame with your local <code>&lt;video controls src="assets/reel.mp4"&gt;</code> or embed link in the HTML code.
-                    </p>
-                </div>
+                <video id="vid-player" controls playsinline class="w-full h-full object-contain">
+                    <source src="assets/Event Recap and Vertical Reels.mov" type="video/mp4">
+                    <source src="assets/Event Recap and Vertical Reels.mov" type="video/quicktime">
+                    Browser Anda tidak mendukung pemutaran video langsung.
+                </video>
             </div>
             <p id="vid-desc" class="text-sm text-neutral-300 mt-4 leading-relaxed"></p>
         </div>
@@ -1238,22 +1241,23 @@
             </div>
         </div>
     </div>
-
-    <!-- Non-Intrusive Toast Notification -->
-    <div id="studio-toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-ink text-acid px-4 py-3 rounded-xl studio-border hard-shadow-sm font-grotesk font-bold text-xs uppercase tracking-wider flex items-center gap-2">
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span id="studio-toast-text">Updated</span>
-        </div>
-    </div>
-
-    <script>
-        // Enable Studio Edit Mode ONLY when "?edit=true" is present in the URL
-        (function initStudioEditMode() {
-            const params = new URLSearchParams(window.location.search);
-            if (params.get('edit') === 'true') {
-                document.body.classList.add('studio-edit-mode');
+        function openVideoModal(title, desc, videoSrc) {
+            document.getElementById('vid-title').textContent = title;
+            document.getElementById('vid-desc').textContent = desc;
+            const player = document.getElementById('vid-player');
+            if (videoSrc) {
+                player.src = videoSrc;
+                player.load();
             }
+            document.getElementById('video-modal').classList.remove('hidden');
+            player.play().catch(() => {});
+        }
+
+        function closeVideoModal() {
+            const player = document.getElementById('vid-player');
+            player.pause();
+            closeModal('video-modal');
+        }
         })();
 
         // Initialize Lucide Icons
