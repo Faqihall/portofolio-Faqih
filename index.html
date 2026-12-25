@@ -600,8 +600,8 @@
                     <article data-category="photo" class="work-item md:col-span-7 bg-slatewire rounded-2xl border-2 border-white/20 overflow-hidden flex flex-col justify-between group reveal-up">
                         <div class="relative aspect-[16/10] w-full bg-neutral-900 overflow-hidden editable-slot">
                             <img id="slot-work-photo-1"
-                                 src="assets/Event and Lifestyle Photography.jpeg"
-                                 onerror="this.onerror=null; this.src='assets/Event and Lifestyle Photography.jpg';"
+                                 src="assets/Event and Lifestyle Photography.jpg"
+                                 onerror="this.src='https://placehold.co/1100x690/1E1E24/CCFF00?text=assets%2FEvent+and+Lifestyle+Photography.jpg'"
                                  alt="Event and Lifestyle Photography Documentation"
                                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                             <div class="absolute top-3.5 left-3.5">
@@ -653,17 +653,23 @@
                     <!-- B2: Promotional & Educational Video -->
                     <article data-category="video" class="work-item md:col-span-3 bg-slatewire rounded-2xl border border-white/15 overflow-hidden group reveal-up">
                         <div class="relative aspect-square bg-neutral-900 editable-slot overflow-hidden">
-                            <img id="slot-work-video-2"
-                                 src="assets/Organizational Moment.jpg"
-                                 onerror="this.src='https://placehold.co/600x600/FF5500/0C0C0E?text=B2.+PROMO+%26%0APRODUCT+VIDEO'"
-                                 alt="Promotional and Product Video Editing"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <video id="slot-work-video-2"
+                                   src="assets/Promo and Product Video (3).mp4"
+                                   poster="assets/Potrait and Product Shots.jpeg"
+                                   muted
+                                   loop
+                                   playsinline
+                                   onmouseover="this.play()"
+                                   onmouseout="this.pause()"
+                                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            </video>
                             <button onclick="triggerDirectUpload('slot-work-video-2', 'Promo Video Cover')"
                                     class="slot-edit-badge opacity-90 sm:opacity-0 transition-all absolute top-2 right-2 px-2 py-1 rounded bg-acid text-ink font-grotesk font-bold text-[10px] uppercase studio-border">
                                 + Edit
                             </button>
-                            <button onclick="openVideoModal('Apparel & Program Promo Cut', 'Promotional teaser and product showcase video produced for Creative Economy division launches.', 'assets/Event Recap and Vertical Reels.mov')"
-                                    class="absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full bg-acid text-ink flex items-center justify-center studio-border">
+                            <button onclick="openVideoModal('Apparel & Program Promo Cut', 'Promotional teaser and product showcase video produced for Creative Economy division launches.', 'assets/Promo and Product Video (3).mp4')"
+                                    class="absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full bg-acid text-ink flex items-center justify-center studio-border hover:scale-110 transition-transform"
+                                    aria-label="Play Promo Video">
                                 <i data-lucide="play" class="w-4 h-4 fill-ink ml-0.5"></i>
                             </button>
                         </div>
@@ -678,8 +684,8 @@
                     <article data-category="design" class="work-item md:col-span-3 bg-slatewire rounded-2xl border border-white/15 overflow-hidden group reveal-up">
                         <div class="relative aspect-square bg-neutral-900 editable-slot overflow-hidden">
                             <img id="slot-work-design-2"
-                                 src="assets/Social Grapics & Branding Cards.jpeg"
-                                 onerror="this.onerror=null; this.src='assets/Social Grapics & Branding Cards.jpg';"
+                                 src="assets/Social Grapics & Branding Cards.jpg"
+                                 onerror="this.src='https://placehold.co/600x600/CCFF00/0C0C0E?text=assets%2FSocial+Grapics+%26+Branding+Cards.jpg'"
                                  alt="Social Media Graphics and Branding"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <button onclick="triggerDirectUpload('slot-work-design-2', 'Social Graphics Visual')"
@@ -1170,94 +1176,22 @@
         </div>
     </div>
 
-    <!-- MODAL 2: VIDEO PREVIEW MODAL -->
-    <div id="video-modal" class="hidden fixed inset-0 z-50 bg-ink/85 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-slatewire text-paper max-w-xl w-full rounded-2xl border-2 border-acid p-6 relative">
-            <button onclick="closeVideoModal()" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-acid text-ink flex items-center justify-center font-bold hover:bg-blaze hover:text-white">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-            <span class="font-mono text-xs text-blaze font-bold uppercase">VIDEO & MOTION PREVIEW</span>
-            <h3 id="vid-title" class="font-display font-bold text-2xl mt-1">Video Title</h3>
-            <div class="mt-4 rounded-xl overflow-hidden border border-white/20 aspect-video bg-black relative flex items-center justify-center">
-                <video id="vid-player" controls playsinline class="w-full h-full object-contain">
-                    <source src="assets/Event Recap and Vertical Reels.mov" type="video/mp4">
-                    <source src="assets/Event Recap and Vertical Reels.mov" type="video/quicktime">
-                    Browser Anda tidak mendukung pemutaran video langsung.
-                </video>
-            </div>
-            <p id="vid-desc" class="text-sm text-neutral-300 mt-4 leading-relaxed"></p>
-        </div>
+    <!-- Floating Toast Notification -->
+    <div id="studio-toast" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 transition-all duration-300 bg-ink text-acid px-4 py-3 rounded-xl studio-border hard-shadow-sm font-grotesk font-bold text-xs uppercase flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+        <span id="studio-toast-text">Updated</span>
     </div>
 
-    <!-- MODAL 3: MEDIA SLOT GUIDE & LIVE CUSTOMIZER -->
-    <div id="media-guide-modal" class="hidden fixed inset-0 z-50 bg-ink/80 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-paper text-ink max-w-2xl w-full rounded-2xl studio-border hard-shadow p-6 sm:p-8 max-h-[90vh] overflow-y-auto relative">
-            <button onclick="closeModal('media-guide-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-ink text-white flex items-center justify-center hover:bg-blaze">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-            <span class="px-3 py-1 rounded-full bg-acid text-ink font-mono text-xs font-bold uppercase studio-border">
-                STUDIO ASSET MANAGER
-            </span>
-            <h3 class="font-display font-extrabold text-2xl sm:text-3xl uppercase mt-3">
-                Editable Image & Video Slots
-            </h3>
-            <p class="text-sm text-neutral-700 mt-2">
-                Click any button below to test-upload your photos right now in the browser, or copy the exact Slot ID to permanently link your image files inside <code>index.html</code>:
-            </p>
-
-            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                <button onclick="triggerDirectUpload('slot-hero-portrait', 'Hero Portrait')" class="p-3 rounded-xl bg-white studio-border hover:bg-acid text-left flex items-center justify-between font-grotesk font-bold">
-                    <span>1. Hero Portrait (<code>slot-hero-portrait</code>)</span>
-                    <span>Upload ↑</span>
-                </button>
-                <button onclick="triggerDirectUpload('slot-about-main', 'About Photo 01')" class="p-3 rounded-xl bg-white studio-border hover:bg-acid text-left flex items-center justify-between font-grotesk font-bold">
-                    <span>2. About Main (<code>slot-about-main</code>)</span>
-                    <span>Upload ↑</span>
-                </button>
-                <button onclick="triggerDirectUpload('slot-about-secondary', 'About Photo 02')" class="p-3 rounded-xl bg-white studio-border hover:bg-acid text-left flex items-center justify-between font-grotesk font-bold">
-                    <span>3. About Detail (<code>slot-about-secondary</code>)</span>
-                    <span>Upload ↑</span>
-                </button>
-                <button onclick="triggerDirectUpload('slot-work-social-1', 'Social Campaign A1')" class="p-3 rounded-xl bg-white studio-border hover:bg-acid text-left flex items-center justify-between font-grotesk font-bold">
-                    <span>4. Social Featured (<code>slot-work-social-1</code>)</span>
-                    <span>Upload ↑</span>
-                </button>
-                <button onclick="triggerDirectUpload('slot-work-video-1', 'Video Reel B1')" class="p-3 rounded-xl bg-white studio-border hover:bg-acid text-left flex items-center justify-between font-grotesk font-bold">
-                    <span>5. Video Reel (<code>slot-work-video-1</code>)</span>
-                    <span>Upload ↑</span>
-                </button>
-                <button onclick="triggerDirectUpload('slot-work-design-1', 'Graphic Design C1')" class="p-3 rounded-xl bg-white studio-border hover:bg-acid text-left flex items-center justify-between font-grotesk font-bold">
-                    <span>6. Graphic Design (<code>slot-work-design-1</code>)</span>
-                    <span>Upload ↑</span>
-                </button>
-                <button onclick="triggerDirectUpload('slot-work-photo-1', 'Photography D1')" class="p-3 rounded-xl bg-white studio-border hover:bg-acid text-left flex items-center justify-between font-grotesk font-bold">
-                    <span>7. Photography (<code>slot-work-photo-1</code>)</span>
-                    <span>Upload ↑</span>
-                </button>
-                <button onclick="triggerDirectUpload('slot-journey-photo', 'Organizational Photo')" class="p-3 rounded-xl bg-white studio-border hover:bg-acid text-left flex items-center justify-between font-grotesk font-bold">
-                    <span>8. Journey Photo (<code>slot-journey-photo</code>)</span>
-                    <span>Upload ↑</span>
-                </button>
-            </div>
-        </div>
-    </div>
-        function openVideoModal(title, desc, videoSrc) {
-            document.getElementById('vid-title').textContent = title;
-            document.getElementById('vid-desc').textContent = desc;
-            const player = document.getElementById('vid-player');
-            if (videoSrc) {
-                player.src = videoSrc;
-                player.load();
+    <!-- =====================================================================
+         INTERACTIVE STUDIO SCRIPTS
+    ====================================================================== -->
+    <script>
+        // Enable Studio Edit Mode only when ?edit=true is present in the URL
+        (function enableEditModeIfAuthorized() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('edit') === 'true') {
+                document.body.classList.add('studio-edit-mode');
             }
-            document.getElementById('video-modal').classList.remove('hidden');
-            player.play().catch(() => {});
-        }
-
-        function closeVideoModal() {
-            const player = document.getElementById('vid-player');
-            player.pause();
-            closeModal('video-modal');
-        }
         })();
 
         // Initialize Lucide Icons
@@ -1290,7 +1224,6 @@
 
         // 3. Creative Works Category Filter
         function filterWorks(category, btnEl) {
-            // Update active button style if clicked directly
             if (btnEl) {
                 document.querySelectorAll('.work-filter-btn').forEach(btn => {
                     btn.classList.remove('bg-acid', 'text-ink');
@@ -1349,11 +1282,22 @@
             document.getElementById('case-study-modal').classList.remove('hidden');
         }
 
-        function openVideoModal(title, desc, imgSlotId) {
+        function openVideoModal(title, desc, videoSrc) {
             document.getElementById('vid-title').textContent = title;
             document.getElementById('vid-desc').textContent = desc;
-            document.getElementById('vid-poster').src = document.getElementById(imgSlotId).src;
+            const player = document.getElementById('vid-player');
+            if (videoSrc) {
+                player.src = videoSrc;
+                player.load();
+            }
             document.getElementById('video-modal').classList.remove('hidden');
+            player.play().catch(() => {});
+        }
+
+        function closeVideoModal() {
+            const player = document.getElementById('vid-player');
+            player.pause();
+            closeModal('video-modal');
         }
 
         function openMediaGuideModal() {
